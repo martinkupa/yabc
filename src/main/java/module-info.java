@@ -1,7 +1,7 @@
-module org.example {
+module org.presentacion {
     requires javafx.controls;
     requires javafx.fxml;
 
-    opens org.example to javafx.fxml;
-    exports org.example;
+    opens org.presentacion to javafx.fxml;
+    exports org.presentacion;
 }
