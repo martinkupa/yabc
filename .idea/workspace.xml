@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="53544417-b6f2-4a61-8db2-b6e56b90ee17" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/DeferredOperation.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/DestroyedTank.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/model/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/CollisionBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/CollisionBox.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/ConstraintViolationException.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/ConstraintViolationException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/CoreTile.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/CoreTile.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/GameWorld.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/GameWorld.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/PlayerTank.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/PlayerTank.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/Position.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/Position.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/Tank.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/Tank.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Enum" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
+  <component name="ProjectId" id="32vNns2ee7o7b3eDm856X1n8IV1" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.App.executor&quot;: &quot;Debug&quot;,
+    &quot;Maven.presentation [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.presentation [compile].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.presentation [install].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.presentation [javafx:run].executor&quot;: &quot;Debug&quot;,
+    &quot;Maven.presentation [org.openjfx:javafx-maven-plugin:0.0.6:run].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.tp1-YABC [clean,javafx:run].executor&quot;: &quot;Debug&quot;,
+    &quot;Maven.tp1-YABC [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.tp1-YABC [compile,--debug...].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.tp1-YABC [compile,--debug].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.tp1-YABC [compile].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.tp1-YABC [deploy].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.tp1-YABC [install].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.tp1-YABC [javafx:run].executor&quot;: &quot;Debug&quot;,
+    &quot;Maven.tp1-YABC [org.apache.maven.plugins:maven-install-plugin:3.1.2:install].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.tp1-YABC [org.example:presentation:javafx:run].executor&quot;: &quot;Debug&quot;,
+    &quot;Maven.tp1-YABC [org.openjfx:javafx-maven-plugin:0.0.6:run].executor&quot;: &quot;Debug&quot;,
+    &quot;Maven.tp1-YABC [validate].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.yabc [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.yabc [compile].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.yabc [install].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Cherry-picking in implement-actions&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/martinkupa/Documents/coding/paradigmas-essaya/tp1-kupa-ururi/pom.xml&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.projectsettings.compiler.javacompiler&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/presentation/src/main/resources/org/example" />
+      <recent name="$PROJECT_DIR$/presentation/src/main/resources/org" />
+      <recent name="$PROJECT_DIR$/model/src/main/resources/org/model" />
+      <recent name="$PROJECT_DIR$/presentation/src/main/resources/org/presentation" />
+      <recent name="$PROJECT_DIR$/presentation/src/main/resources/presentation" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="org.model" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="presentation [javafx:run]" type="MavenRunConfiguration" factoryName="Maven" temporary="true">
+      <MavenSettings>
+        <option name="myGeneralSettings" />
+        <option name="myRunnerSettings" />
+        <option name="myRunnerParameters">
+          <MavenRunnerParameters>
+            <option name="cmdOptions" />
+            <option name="profiles">
+              <set />
+            </option>
+            <option name="goals">
+              <list>
+                <option value="javafx:run" />
+              </list>
+            </option>
+            <option name="multimoduleDir" />
+            <option name="pomFileName" value="pom.xml" />
+            <option name="profilesMap">
+              <map />
+            </option>
+            <option name="projectsCmdOptionValues">
+              <list />
+            </option>
+            <option name="resolveToWorkspace" value="false" />
+            <option name="workingDirPath" value="$PROJECT_DIR$/presentation" />
+          </MavenRunnerParameters>
+        </option>
+      </MavenSettings>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Maven.presentation [javafx:run]" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.23892.409" />
+        <option value="bundled-js-predefined-d6986cc7102b-e03c56caf84a-JavaScript-IU-252.23892.409" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="53544417-b6f2-4a61-8db2-b6e56b90ee17" name="Changes" comment="" />
+      <created>1758297255668</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1758297255668</updated>
+      <workItem from="1758297256954" duration="5620000" />
+      <workItem from="1758303135906" duration="128000" />
+      <workItem from="1758304087029" duration="7166000" />
+      <workItem from="1758378049605" duration="3521000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>
