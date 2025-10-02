@@ -12,7 +12,7 @@ public class App extends Application {
     private DocumentManager documentManager;
 
     @Override
-    public void start(Stage stage) throws IOException {
+    public void start(Stage stage) {
         EventHandler<MouseEvent> goToMenu = event -> documentManager.switchDocument(MenuDocument.class);
 
         var gameDocument = new GameDocument(goToMenu);
@@ -40,7 +40,7 @@ public class App extends Application {
         documentManager.show();
     }
 
-    public static void main(String[] args) throws LevelParsingException {
+    public static void main(String[] args) {
         launch();
     }
 

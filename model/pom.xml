@@ -18,7 +18,6 @@
         </dependency>
     </dependencies>
 
-    <groupId>org.paradigmas.model</groupId>
     <artifactId>model</artifactId>
     <version>1.0-SNAPSHOT</version>
 
