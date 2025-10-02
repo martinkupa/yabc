@@ -11,18 +11,30 @@
 ## Docentes y Docente Corrector
 - **Profesor**: Diego Essaya
 - **Jefe de Trabajos Prácticos**: Santiago Maraggi
-- **Docente corrector**: ???????
+- **Docente corrector**: Luca Salluzzi
 
 
 ## Miembros del Grupo: Kupa-Ururi
-- **Martin Kupa**
+- **Martin Ariel Kupa**
 - **Rodrigo Luciano Ururi**
 
 ## Descripción del Proyecto
 **YABC** es una implementación del videojuego **Battle City**, desarrollado en Java con JavaFX. El juego consta de 3 niveles donde el objetivo principal es proteger la base representada por un águila mientras se destruyen los tanques enemigos. El jugador puede jugar de manera individual o en modo cooperativo, y debe atravesar obstáculos, destruir tanques enemigos y recoger power-ups que lo ayudaran para mejorar sus habilidades.
 
-## Instrucciones para ejecución 
-- 
+## Compilacion
+
+Requisitos:
+- Maven
+- JDK >=24
+
+Para compilar:
+```sh
+mvn package assembly:single
+```
+Dicho comando crea el archivo `presentation/target/presentation-1.0-SNAPSHOT-jar-with-dependencies.jar`, el cual se ejecuta con:
+```sh
+java -jar presentation/target/presentation-1.0-SNAPSHOT-jar-with-dependencies.jar
+```
 
 ## Instrucciones de Juego
 
