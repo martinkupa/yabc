@@ -14,18 +14,29 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         EventHandler<MouseEvent> goToMenu = event -> documentManager.switchDocument(MenuDocument.class);
+
+        var gameDocument = new GameDocument(goToMenu);
+
         EventHandler<MouseEvent> goToGameSingle = event -> {
-            GameDocument newGame = new GameDocument(goToMenu, 1);
-            documentManager.registerDocument(newGame);
+            try {
+                gameDocument.setWorld(new GameWorld(1));
+            } catch (LevelParsingException e) {
+                throw new RuntimeException(e);
+            }
             documentManager.switchDocument(GameDocument.class);
         };
         EventHandler<MouseEvent> goToGameTwo = event -> {
-            GameDocument newGame = new GameDocument(goToMenu, 2);
-            documentManager.registerDocument(newGame);
+            try {
+                gameDocument.setWorld(new GameWorld(2));
+            } catch (LevelParsingException e) {
+                throw new RuntimeException(e);
+            }
             documentManager.switchDocument(GameDocument.class);
         };
         EventHandler<MouseEvent> exit = event -> documentManager.close();
         documentManager = new DocumentManager(stage, new MenuDocument(goToGameSingle, goToGameTwo, exit));
+        documentManager.registerDocument(gameDocument);
+
         documentManager.show();
     }
 

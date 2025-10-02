@@ -47,4 +47,13 @@ public record Position(int x, int y) {
         return new Position(x(), y);
     }
 
+    @Contract(pure = true)
+    public Position clampX(int min, int max) {
+        return new Position(Math.clamp(x(), min, max), y());
+    }
+
+    @Contract(pure = true)
+    public Position clampY(int min, int max) {
+        return new Position(x(), Math.clamp(y(), min, max));
+    }
 }

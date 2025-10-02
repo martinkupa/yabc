@@ -6,36 +6,36 @@
             <player id="player2" type="org.paradigmas.model.PlayerTank" x="490" y="590"/>
         </players>
         <enemies>
-            <enemy id="enemy1_19" type="org.paradigmas.model.FastEnemyTank" x="390" y="30"/>
-            <enemy id="enemy1_22" type="org.paradigmas.model.BasicEnemyTank" x="450" y="30"/>
-            <enemy id="enemy1_23" type="org.paradigmas.model.BasicEnemyTank" x="470" y="30"/>
-            <enemy id="enemy1_25" type="org.paradigmas.model.BasicEnemyTank" x="510" y="30"/>
-            <enemy id="enemy2_17" type="org.paradigmas.model.BasicEnemyTank" x="350" y="50"/>
-            <enemy id="enemy3_11" type="org.paradigmas.model.BasicEnemyTank" x="230" y="70"/>
-            <enemy id="enemy5_14" type="org.paradigmas.model.BasicEnemyTank" x="290" y="110"/>
-            <enemy id="enemy6_28" type="org.paradigmas.model.BasicEnemyTank" x="570" y="130"/>
-            <enemy id="enemy9_10" type="org.paradigmas.model.BasicEnemyTank" x="210" y="190"/>
-            <enemy id="enemy9_15" type="org.paradigmas.model.BasicEnemyTank" x="310" y="190"/>
-            <enemy id="enemy13_14" type="org.paradigmas.model.BasicEnemyTank" x="290" y="270"/>
-            <enemy id="enemy13_36" type="org.paradigmas.model.PowerfulEnemyTank" x="730" y="270"/>
-            <enemy id="enemy14_4" type="org.paradigmas.model.BasicEnemyTank" x="90" y="290"/>
-            <enemy id="enemy14_7" type="org.paradigmas.model.PowerfulEnemyTank" x="150" y="290"/>
-            <enemy id="enemy15_12" type="org.paradigmas.model.PowerfulEnemyTank" x="250" y="310"/>
-            <enemy id="enemy15_30" type="org.paradigmas.model.PowerfulEnemyTank" x="610" y="310"/>
-            <enemy id="enemy17_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="350"/>
-            <enemy id="enemy18_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="370"/>
-            <enemy id="enemy19_3" type="org.paradigmas.model.BasicEnemyTank" x="70" y="390"/>
-            <enemy id="enemy19_12" type="org.paradigmas.model.BasicEnemyTank" x="250" y="390"/>
-            <enemy id="enemy19_30" type="org.paradigmas.model.BasicEnemyTank" x="610" y="390"/>
-            <enemy id="enemy19_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="390"/>
-            <enemy id="enemy20_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="410"/>
-            <enemy id="enemy21_27" type="org.paradigmas.model.BasicEnemyTank" x="550" y="430"/>
-            <enemy id="enemy21_37" type="org.paradigmas.model.BasicEnemyTank" x="750" y="430"/>
-            <enemy id="enemy21_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="430"/>
-            <enemy id="enemy22_8" type="org.paradigmas.model.BasicEnemyTank" x="170" y="450"/>
-            <enemy id="enemy22_37" type="org.paradigmas.model.BasicEnemyTank" x="750" y="450"/>
-            <enemy id="enemy24_34" type="org.paradigmas.model.BasicEnemyTank" x="690" y="490"/>
-            <enemy id="enemy24_35" type="org.paradigmas.model.BasicEnemyTank" x="710" y="490"/>
+<!--            <enemy id="enemy1_19" type="org.paradigmas.model.FastEnemyTank" x="390" y="30"/>-->
+<!--            <enemy id="enemy1_22" type="org.paradigmas.model.BasicEnemyTank" x="450" y="30"/>-->
+<!--            <enemy id="enemy1_23" type="org.paradigmas.model.BasicEnemyTank" x="470" y="30"/>-->
+<!--            <enemy id="enemy1_25" type="org.paradigmas.model.BasicEnemyTank" x="510" y="30"/>-->
+<!--            <enemy id="enemy2_17" type="org.paradigmas.model.BasicEnemyTank" x="350" y="50"/>-->
+<!--            <enemy id="enemy3_11" type="org.paradigmas.model.BasicEnemyTank" x="230" y="70"/>-->
+<!--            <enemy id="enemy5_14" type="org.paradigmas.model.BasicEnemyTank" x="290" y="110"/>-->
+<!--            <enemy id="enemy6_28" type="org.paradigmas.model.BasicEnemyTank" x="570" y="130"/>-->
+<!--            <enemy id="enemy9_10" type="org.paradigmas.model.BasicEnemyTank" x="210" y="190"/>-->
+<!--            <enemy id="enemy9_15" type="org.paradigmas.model.BasicEnemyTank" x="310" y="190"/>-->
+<!--            <enemy id="enemy13_14" type="org.paradigmas.model.BasicEnemyTank" x="290" y="270"/>-->
+<!--            <enemy id="enemy13_36" type="org.paradigmas.model.PowerfulEnemyTank" x="730" y="270"/>-->
+<!--            <enemy id="enemy14_4" type="org.paradigmas.model.BasicEnemyTank" x="90" y="290"/>-->
+<!--            <enemy id="enemy14_7" type="org.paradigmas.model.PowerfulEnemyTank" x="150" y="290"/>-->
+<!--            <enemy id="enemy15_12" type="org.paradigmas.model.PowerfulEnemyTank" x="250" y="310"/>-->
+<!--            <enemy id="enemy15_30" type="org.paradigmas.model.PowerfulEnemyTank" x="610" y="310"/>-->
+<!--            <enemy id="enemy17_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="350"/>-->
+<!--            <enemy id="enemy18_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="370"/>-->
+<!--            <enemy id="enemy19_3" type="org.paradigmas.model.BasicEnemyTank" x="70" y="390"/>-->
+<!--            <enemy id="enemy19_12" type="org.paradigmas.model.BasicEnemyTank" x="250" y="390"/>-->
+<!--            <enemy id="enemy19_30" type="org.paradigmas.model.BasicEnemyTank" x="610" y="390"/>-->
+<!--            <enemy id="enemy19_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="390"/>-->
+<!--            <enemy id="enemy20_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="410"/>-->
+<!--            <enemy id="enemy21_27" type="org.paradigmas.model.BasicEnemyTank" x="550" y="430"/>-->
+<!--            <enemy id="enemy21_37" type="org.paradigmas.model.BasicEnemyTank" x="750" y="430"/>-->
+<!--            <enemy id="enemy21_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="430"/>-->
+<!--            <enemy id="enemy22_8" type="org.paradigmas.model.BasicEnemyTank" x="170" y="450"/>-->
+<!--            <enemy id="enemy22_37" type="org.paradigmas.model.BasicEnemyTank" x="750" y="450"/>-->
+<!--            <enemy id="enemy24_34" type="org.paradigmas.model.BasicEnemyTank" x="690" y="490"/>-->
+<!--            <enemy id="enemy24_35" type="org.paradigmas.model.BasicEnemyTank" x="710" y="490"/>-->
             <enemy id="enemy25_8" type="org.paradigmas.model.BasicEnemyTank" x="170" y="510"/>
             <enemy id="enemy26_18" type="org.paradigmas.model.BasicEnemyTank" x="370" y="530"/>
         </enemies>

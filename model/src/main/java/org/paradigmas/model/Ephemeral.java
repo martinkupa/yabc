@@ -5,11 +5,6 @@ import java.util.List;
 
 /**
  * That which has an end.
- * <br><br>
- * NOTE: <br>
- * Ideally this should be an interface with some default behaviour, but java doesnt allow
- * protected methods on interfaces so we're stuck with an abstract class.
- *
  * @see Component#notifyDeath()
  */
 public interface Ephemeral {

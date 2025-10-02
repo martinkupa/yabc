@@ -2,7 +2,7 @@ package org.paradigmas.model;
 
 public abstract class Tank extends Entity implements Killable, Collidable {
     private final CollisionBox collisionBox;
-    protected Component killableComponent;
+    protected Component killable;
     private Facing facing;
     protected final double speed;
     Tank(Position initialPosition, int width, int height, double speed) {
@@ -11,9 +11,15 @@ public abstract class Tank extends Entity implements Killable, Collidable {
         this.speed = speed;
     }
     // verificamos al mover el ttanque que no se vaya fuera de los limites del mapa
-    public void moveTank(Position lastPosition, GameWorld world){
-        this.collisionBox.position = this.getPosition().add(lastPosition);
-        world.limitCollisionBox(this.collisionBox);
+   protected void moveTank(double deltaTime){
+       Position endPosition = getPosition();
+       switch (getFacing()) {
+           case UP -> endPosition = getPosition().add(0, -(int) (speed*deltaTime));
+           case DOWN -> endPosition = getPosition().add(0, (int)(speed*deltaTime));
+           case LEFT -> endPosition = getPosition().add(-(int) (speed*deltaTime), 0);
+           case RIGHT -> endPosition = getPosition().add((int) (speed*deltaTime), 0);
+       }
+       getCollisionBox().position = endPosition;
     }
 
     @Override

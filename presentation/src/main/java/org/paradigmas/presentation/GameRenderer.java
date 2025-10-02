@@ -23,43 +23,36 @@ public class GameRenderer {
 
     private final Map<Class<? extends Entity>, EntityRenderer> jumpTable;
 
-    public GameRenderer(PlayerTank... players) {
+    public GameRenderer() {
         jumpTable = new HashMap<>();
         frameCount = 0;
 
-        if (players.length > 2)
-            throw new IllegalArgumentException("Only two players are supported");
-
-        initPlayerTankRenderer(players);
+        initPlayerTankRenderer();
         initEnemyTankRenderer();
         initBulletRenderer();
         initPowerupRenderer();
         initTileRenderer();
     }
 
-    private void initPlayerTankRenderer(PlayerTank... players) {
+    private void initPlayerTankRenderer() {
         class PlayerSprites {
-            final Map<PlayerTank, List<Image>> walkingSprites;
+            final Map<Integer, List<Image>> walkingSprites;
             final Image invulnerableSprite = loadImg("sprites/invulnerableRing20x20.png");
             PlayerSprites() {
-                Map<PlayerTank, List<Image>> map = new HashMap<>();
-                if (players.length > 0) {
-                    map.put(players[0], List.of(
+                Map<Integer, List<Image>> map = new HashMap<>();
+                    map.put(0, List.of(
                             loadImg("sprites/Player1Tank0_20x20.png"),
                             loadImg("sprites/Player1Tank1_20x20.png")));
-                }
-                if (players.length > 1) {
-                    map.put(players[1], List.of(
+                    map.put(1, List.of(
                             loadImg("sprites/Player2Tank0_20x20.png"),
                             loadImg("sprites/Player2Tank1_20x20.png")));
-                }
                 walkingSprites = map;
             }
         }
         final var sprites = new PlayerSprites();
-        jumpTable.put(PlayerTank.class, (document, e) -> {
+        jumpTable.put(PlayerTank.class, (document, world, e) -> {
             PlayerTank player = (PlayerTank) e;
-            List<Image> imgs = sprites.walkingSprites.get(player);
+            List<Image> imgs = sprites.walkingSprites.get(world.getPlayerId(player));
             Image sprite = imgs == null ? loadImg("sprites/Player1Tank0_20x20.png") : imgs.get(frameCount % imgs.size());
             ImageView view = constructView(sprite, player);
             switch (player.getFacing()) {
@@ -92,7 +85,7 @@ public class GameRenderer {
             }
         }
         final var sprites = new EnemyTankSprites();
-        jumpTable.put(EnemyTank.class, (document, e) -> {
+        jumpTable.put(EnemyTank.class, (document, world, e) -> {
             EnemyTank tank = (EnemyTank) e;
             Image sprite = sprites.walkingSprites.get(tank.getClass()).get(frameCount % 2);
             ImageView view = constructView(sprite, tank);
@@ -122,7 +115,7 @@ public class GameRenderer {
         }
 
         final var sprites = new BulletSprites();
-        jumpTable.put(Bullet.class, (document, e) -> {
+        jumpTable.put(Bullet.class, (document, world, e) -> {
             Bullet bullet = (Bullet) e;
             ImageView iv = constructView(sprites.sprite, bullet);
             iv.setFitWidth(6);
@@ -143,7 +136,7 @@ public class GameRenderer {
             }
         }
         final PowerupSprites sprites = new PowerupSprites();
-        jumpTable.put(Powerup.class, (document, e) -> {
+        jumpTable.put(Powerup.class, (document, world, e) -> {
             Powerup powerup = (Powerup) e;
             var img =  sprites.powerupSprites.get(powerup.getClass());
             document.getChildren().add(constructView(img, powerup));
@@ -165,7 +158,7 @@ public class GameRenderer {
             }
         }
         final TileSprites sprites = new TileSprites();
-        jumpTable.put(Tile.class, (document, e) -> {
+        jumpTable.put(Tile.class, (document, world, e) -> {
             Tile tile = (Tile) e;
             var img = sprites.tileSprites.get(tile.getClass());
             var tileView = constructView(img, tile);
@@ -174,14 +167,14 @@ public class GameRenderer {
         });
     }
 
-    public void render(GameDocument document, List<? extends Entity> entities) {
-        for (Entity entity : entities) {
+    public void render(GameDocument document, GameWorld world) {
+        for (Entity entity : world.getEntities()) {
             Class<?> clazz = entity.getClass();
             // NOTE: We're traveling up the inheritance chain calling registered renderers,
             while (clazz != null && Entity.class.isAssignableFrom(clazz)) {
                 var renderer = jumpTable.get(clazz);
                 if (renderer != null)
-                    renderer.draw(document, entity);
+                    renderer.draw(document, world, entity);
                 clazz = clazz.getSuperclass();
             }
         }
@@ -189,7 +182,7 @@ public class GameRenderer {
     }
 
     private interface EntityRenderer {
-        void draw(GameDocument document, Entity entity);
+        void draw(GameDocument document, GameWorld world, Entity entity);
     }
 
     private static Image loadImg(String url) {

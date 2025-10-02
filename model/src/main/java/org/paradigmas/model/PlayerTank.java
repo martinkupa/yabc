@@ -10,7 +10,7 @@ public class PlayerTank extends Tank implements Actor {
     public PlayerTank(Position position) {
         super(position, 20, 20,250);
         this.activeEffects = new HashMap<>();
-        this.killableComponent = new Killable.Component(3) {
+        this.killable = new Killable.Component(3) {
             @Override
             public boolean takeDamage(int damage) {
                 if (PlayerTank.this.hasEffect(PlayerEffect.INVINCIBILITY))
@@ -39,7 +39,7 @@ public class PlayerTank extends Tank implements Actor {
                     world.registerEntityWhenPossible(bullet)
                             .onSuccess(_ -> {
                                 System.out.println("Ne bullet");
-                                world.activateGameEvent(GameEvent.SHOOT);
+                                world.fire(GameEvent.SHOOT);
                             })
                             .onFailure(e -> System.out.println("No se puede disparar ahora: " + e.getCause()));
                     //ESTO NO ES
@@ -67,19 +67,18 @@ public class PlayerTank extends Tank implements Actor {
 
                 if(actions.contains(PlayerAction.GO_UP)){
                     PlayerTank.this.setFacing(Facing.UP);
-                    PlayerTank.this.moveTank(new Position(0,-(int)(PlayerTank.this.speed*dt)),world);
                 } else if (actions.contains(PlayerAction.GO_DOWN)) {
                     PlayerTank.this.setFacing(Facing.DOWN);
-                    PlayerTank.this.moveTank(new Position(0,(int)(PlayerTank.this.speed*dt)),world);
                 }
                 else if (actions.contains(PlayerAction.GO_RIGHT)){
                     PlayerTank.this.setFacing(Facing.RIGHT);
-                    PlayerTank.this.moveTank(new Position((int)(PlayerTank.this.speed*dt),0),world);
                 }
                 else if (actions.contains(PlayerAction.GO_LEFT)){
                     PlayerTank.this.setFacing(Facing.LEFT);
-                    PlayerTank.this.moveTank(new Position(-(int)(PlayerTank.this.speed*dt),0),world);
                 }
+
+                moveTank(deltaTime);
+                getCollisionBox().position = world.clampBoxToBounds(getCollisionBox());
             }
         };
 
@@ -101,7 +100,7 @@ public class PlayerTank extends Tank implements Actor {
 
     @Override
     public Component getKillable() {
-        return killableComponent;
+        return killable;
     }
 
 }

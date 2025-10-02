@@ -1,6 +1,6 @@
 package org.paradigmas.model;
 
-public class EnemyTank extends Tank implements Actor {
+public abstract class EnemyTank extends Tank implements Actor {
     private final Act act;
     protected double fireRate;
     private double shootColdown;
@@ -16,8 +16,8 @@ public class EnemyTank extends Tank implements Actor {
         this.fireRate = fireRate;
         this.shootColdown = fireRate;
         this.bulletDamage = 1;
-        this.setFacing(randomDirection());
-        this.killableComponent = new Component(maxHp);
+        this.setFacing(Facing.getRandomFacing());
+        this.killable = new Component(maxHp);
         this.act = new Act() {
             @Override
             void play(GameWorld world, double deltaTime) {
@@ -25,16 +25,11 @@ public class EnemyTank extends Tank implements Actor {
                 EnemyTank.this.shootColdown -= deltaTime;
                 if (timeAction <= 0) {
                     timeAction = 1 + Math.random() * 5;  // nuevo intervalo 1..5s
-                    setFacing(randomDirection());
+                    setFacing(Facing.getRandomFacing());
                 }
 
-                // cambio la direccion del tanque
-                switch (EnemyTank.this.getFacing()) {
-                    case UP -> EnemyTank.this.moveTank(new Position(0, -(int) (EnemyTank.this.speed*deltaTime)), world);
-                    case DOWN -> EnemyTank.this.moveTank(new Position(0, (int)(EnemyTank.this.speed*deltaTime)), world);
-                    case LEFT -> EnemyTank.this.moveTank(new Position(-(int) (EnemyTank.this.speed*deltaTime), 0), world);
-                    case RIGHT -> EnemyTank.this.moveTank(new Position((int) (EnemyTank.this.speed*deltaTime), 0), world);
-                }
+                moveTank(deltaTime);
+                getCollisionBox().position = world.clampBoxToBounds(getCollisionBox());
 
                 // detectamos si esta atascado
                 Position current = EnemyTank.this.getPosition();
@@ -45,7 +40,7 @@ public class EnemyTank extends Tank implements Actor {
                     lastPosition = current;
                 }
                 if (stuckTime > 2.0) {
-                    setFacing(randomDirection());
+                    setFacing(Facing.getRandomFacing());
                     stuckTime = 0;
                     timeAction = 1 + Math.random() * 5;
                 }
@@ -69,13 +64,7 @@ public class EnemyTank extends Tank implements Actor {
 
     @Override
     public Component getKillable() {
-        return killableComponent;
-    }
-
-    private static Facing randomDirection() {
-        Facing[] vals = Facing.values();
-        int i = (int) (Math.random() * 4);
-        return vals[i];
+        return killable;
     }
 
 }

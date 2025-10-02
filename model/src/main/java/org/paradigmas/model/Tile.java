@@ -4,7 +4,7 @@ public abstract class Tile extends Entity implements Collidable {
 
     private final CollisionBox hitbox;
 
-    public Tile(Position initialPosition, int width, int height) {
+    Tile(Position initialPosition, int width, int height) {
         this.hitbox = new CollisionBox(initialPosition, width, height);
     }
 

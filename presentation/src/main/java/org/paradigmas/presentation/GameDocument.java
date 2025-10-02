@@ -15,6 +15,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.util.Duration;
+import javafx.util.Pair;
 import org.paradigmas.model.*;
 
 import java.util.*;
@@ -23,11 +24,8 @@ public class GameDocument extends CustomFXMLDocument {
     private static final int WIDTH = 800;
     private static final int HEIGHT = 640;
 
-    private GameWorld gameWorld;
+    private GameWorld world;
     private GameRenderer gameRenderer;
-    private final List<PlayerTank> players;
-    private final int numPlayers;
-    private final Set<KeyCode> pressedKeys = new HashSet<>();
     /** In ms/frame */
     private static final double FRAME_RATE = 1000/60f;
     private long lastUpdate;
@@ -35,39 +33,47 @@ public class GameDocument extends CustomFXMLDocument {
     @FXML private Button menuButton;
 
     private final SoundManager sounds;
-    private int indexLevel;
-    private final static String[] levels = {"Lake.xml","Forest.xml","Maze.xml"};
-
 
     private StackPane finalScreen;
     private Label finalScreenLabel;
     private Button finalScreenButton;
     private final EventHandler<MouseEvent> handleMenuButtonClick;
 
-    public GameDocument(EventHandler<MouseEvent> handleMenuButtonClick, int numPlayers) {
+    private final Map<KeyCode, Pair<Integer, PlayerAction>> controls;
+
+    public GameDocument(EventHandler<MouseEvent> handleMenuButtonClick) {
         this.handleMenuButtonClick = handleMenuButtonClick;
-        this.numPlayers = Math.max(1, Math.min(2, numPlayers));
         this.timeline = new Timeline(new KeyFrame(Duration.millis(FRAME_RATE), e -> renderGame()));
         timeline.setCycleCount(Timeline.INDEFINITE);
         loadFromFXML("game");
 
         this.menuButton.setOnMouseClicked(handleMenuButtonClick);
 
-        this.players = new ArrayList<>();
-        this.indexLevel = 0;
         this.lastUpdate = System.nanoTime();
         this.sounds = new SoundManager();
-        startGame();
-        this.gameRenderer = new GameRenderer(players.toArray(new PlayerTank[0]));
+
+        this.gameRenderer = new GameRenderer();
         createFinalScreen();
+        this.controls = new HashMap<>();
+        initControls();
     }
 
 
     @Override
     public void shown(Scene scene) {
         scene.setFill(Color.BLACK);
-        scene.addEventFilter(KeyEvent.KEY_PRESSED, e -> pressedKeys.add(e.getCode()));
-        scene.addEventFilter(KeyEvent.KEY_RELEASED, e -> pressedKeys.remove(e.getCode()));
+        world.addGameEventListener(event -> {
+            switch (event) {
+                case SHOOT -> sounds.play(SoundManager.Sound.SHOOT);
+                case TANK_DESTROYED -> sounds.play(SoundManager.Sound.TANK_DESTROYED);
+                case BASE_DESTROYED -> sounds.play(SoundManager.Sound.BASE_DESTROYED);
+                case ARMOR_HIT -> sounds.play(SoundManager.Sound.ARMOR_HIT);
+                case STEEL_HIT -> sounds.play(SoundManager.Sound.STEEL_HIT);
+                case BRICK_DESTROYED -> sounds.play(SoundManager.Sound.BRICK_DESTROYED);
+            }
+        });
+
+        scene.addEventFilter(KeyEvent.KEY_PRESSED, this::onKeyPressed);
         sounds.startMusic();
         CustomFXMLDocument.resize(scene, WIDTH, HEIGHT, false);
         System.out.println("Shown gamedocument");
@@ -81,71 +87,26 @@ public class GameDocument extends CustomFXMLDocument {
         System.out.println("Hidden gamedocument");
         sounds.stopMusic();
         timeline.stop();
-        pressedKeys.clear();
-    }
-
-    private void updatePlayerInputs() {
-        if (players.isEmpty()) return;
-
-        // Jugador 1 (WASD)
-        PlayerTank p1 = players.getFirst();
-        if(pressedKeys.contains(KeyCode.SPACE))
-            gameWorld.submitPlayerAction(p1, PlayerAction.SHOOT);
-        if (pressedKeys.contains(KeyCode.W))
-            gameWorld.submitPlayerAction(p1, PlayerAction.GO_UP);
-        if (pressedKeys.contains(KeyCode.S))
-            gameWorld.submitPlayerAction(p1, PlayerAction.GO_DOWN);
-        if (pressedKeys.contains(KeyCode.A))
-            gameWorld.submitPlayerAction(p1, PlayerAction.GO_LEFT);
-        if (pressedKeys.contains(KeyCode.D))
-            gameWorld.submitPlayerAction(p1, PlayerAction.GO_RIGHT);
-
-        // Jugador 2 (flechas)
-        if (players.size() > 1) {
-            PlayerTank p2 = players.getLast();
-            if(pressedKeys.contains(KeyCode.ENTER))
-                gameWorld.submitPlayerAction(p2, PlayerAction.SHOOT);
-            if (pressedKeys.contains(KeyCode.UP))
-                gameWorld.submitPlayerAction(p2, PlayerAction.GO_UP);
-            if (pressedKeys.contains(KeyCode.DOWN))
-                gameWorld.submitPlayerAction(p2, PlayerAction.GO_DOWN);
-            if (pressedKeys.contains(KeyCode.LEFT))
-                gameWorld.submitPlayerAction(p2, PlayerAction.GO_LEFT);
-            if (pressedKeys.contains(KeyCode.RIGHT))
-                gameWorld.submitPlayerAction(p2, PlayerAction.GO_RIGHT);
-        }
+        scene.removeEventFilter(KeyEvent.KEY_PRESSED, this::onKeyPressed);
+        this.world = null;
     }
 
     private void renderGame() {
-        updatePlayerInputs();
-
         long now = System.nanoTime();
         if (lastUpdate > 0) {
             double deltaTime = (now - lastUpdate) /1_000_000_000.0;
-            gameWorld.advance(deltaTime);
+            world.advance(deltaTime);
         }
         lastUpdate = now;
 
         // revisar estados de juego
-        if (this.gameWorld.isWin()) {
+        if (world.isGameWon()) {
             timeline.stop();
             showFinalScreen("VICTORIA"); // true -> botón vuelve al menú
             return;
         }
 
-        if (this.gameWorld.isLevelCleared()) {
-            this.gameWorld.notifyLevelCleared();
-            this.indexLevel++;
-            if (indexLevel < levels.length) {
-                loadLevel(indexLevel);
-            } else {
-                timeline.stop();
-                showFinalScreen("VICTORY");
-                return;
-            }
-        }
-
-        if (this.gameWorld.isDefeat()) {
+        if (world.isGameLost()) {
             System.out.println("perdiste");
             timeline.stop();
             showFinalScreen("GAME OVER");
@@ -153,7 +114,7 @@ public class GameDocument extends CustomFXMLDocument {
         }
 
         this.getChildren().clear();
-        gameRenderer.render(this, gameWorld.getEntities());
+        gameRenderer.render(this, world);
 
     }
 
@@ -192,56 +153,40 @@ public class GameDocument extends CustomFXMLDocument {
         }
     }
 
-    // carga el siguiente nivel
-    private void loadLevel(int levelIndex) {
-        this.gameWorld.reset();
-        this.players.clear();
-        try {
-            for (var e : LevelParser.parseLevel(levels[levelIndex])) {
-                if (e instanceof PlayerTank p) {
-                    if (players.size() < numPlayers) {
-                        players.add(p);
-                        gameWorld.registerEntity(e);
-                    }
-                } else {
-                    gameWorld.registerEntity(e);
-                }
-            }
-        } catch (Exception e) {
-            throw new Error(e);
-        }
-        this.gameRenderer = new GameRenderer(players.toArray(new PlayerTank[2]));
-        this.lastUpdate = System.nanoTime();
-        this.timeline.playFromStart();
+    private void initControls() {
+        controls.put(KeyCode.SPACE, new Pair<>(0, PlayerAction.SHOOT));
+        controls.put(KeyCode.W, new Pair<>(0, PlayerAction.GO_UP));
+        controls.put(KeyCode.S, new Pair<>(0, PlayerAction.GO_DOWN));
+        controls.put(KeyCode.A, new Pair<>(0, PlayerAction.GO_LEFT));
+        controls.put(KeyCode.D, new Pair<>(0, PlayerAction.GO_RIGHT));
+
+        controls.put(KeyCode.ENTER, new Pair<>(1, PlayerAction.SHOOT));
+        controls.put(KeyCode.UP, new Pair<>(1, PlayerAction.GO_UP));
+        controls.put(KeyCode.DOWN, new Pair<>(1, PlayerAction.GO_DOWN));
+        controls.put(KeyCode.LEFT, new Pair<>(1, PlayerAction.GO_LEFT));
+        controls.put(KeyCode.RIGHT, new Pair<>(1, PlayerAction.GO_RIGHT));
+
     }
 
-    private void startGame(){
-        this.gameWorld = new GameWorld();
-        try {
-            for (var e : LevelParser.parseLevel(levels[indexLevel])) {
-                if (e instanceof PlayerTank p) {
-                    if (players.size() < numPlayers) {
-                        players.add(p);
-                        gameWorld.registerEntity(e);
-                    }
-                } else {
-                    gameWorld.registerEntity(e);
-                }
-            }
-        } catch (Exception e) {
-            throw new Error(e);
-        }
+    private void onKeyPressed(KeyEvent e) {
+        var action = controls.get(e.getCode());
+        if (action == null)
+            return;
 
-        this.gameWorld.addGameEventListener(event -> {
-            switch (event) {
-                case SHOOT -> sounds.play(SoundManager.Sound.SHOOT);
-//                case TANK_DESTROYED -> sounds.play(SoundManager.Sound.TANK_DESTROYED);
-//                case BASE_DESTROYED -> sounds.play(SoundManager.Sound.BASE_DESTROYED);
-//                case ARMOR_HIT -> sounds.play(SoundManager.Sound.ARMOR_HIT);
-//                case STEEL_HIT -> sounds.play(SoundManager.Sound.STEEL_HIT);
-//                case BRICK_DESTROYED -> sounds.play(SoundManager.Sound.BRICK_DESTROYED);
-            }
-        });
+        var player = world.getPlayerById(action.getKey());
+        if (player == null)
+            return;
+
+        try {
+            world.submitPlayerAction(player, action.getValue());
+        } catch (ConstraintViolationException ex) {
+            if (ex.cause != ConstraintViolationException.Constraint.DEAD_PLAYER_PERFORMED_ACTION)
+                throw new RuntimeException(ex);
+        }
+    }
+
+    public void setWorld(GameWorld world) {
+        this.world = world;
     }
 
 }

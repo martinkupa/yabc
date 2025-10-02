@@ -5,18 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="53544417-b6f2-4a61-8db2-b6e56b90ee17" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/DeferredOperation.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/DestroyedTank.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/Stage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/model/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/module-info.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/CollisionBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/CollisionBox.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/ConstraintViolationException.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/ConstraintViolationException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/CoreTile.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/CoreTile.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/Bullet.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/Bullet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/EnemyTank.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/EnemyTank.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/GameWorld.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/GameWorld.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/PlayerTank.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/PlayerTank.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/Position.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/Position.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/PowerupGrenade.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/PowerupGrenade.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/Tank.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/Tank.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/presentation/src/main/java/org/paradigmas/presentation/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/presentation/src/main/java/org/paradigmas/presentation/App.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/presentation/src/main/java/org/paradigmas/presentation/GameDocument.java" beforeDir="false" afterPath="$PROJECT_DIR$/presentation/src/main/java/org/paradigmas/presentation/GameDocument.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/presentation/src/main/java/org/paradigmas/presentation/GameRenderer.java" beforeDir="false" afterPath="$PROJECT_DIR$/presentation/src/main/java/org/paradigmas/presentation/GameRenderer.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -68,7 +67,7 @@
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;Cherry-picking in implement-actions&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;split-gameworld&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;/home/martinkupa/Documents/coding/paradigmas-essaya/tp1-kupa-ururi/pom.xml&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -132,14 +131,6 @@
       </list>
     </recent_temporary>
   </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.23892.409" />
-        <option value="bundled-js-predefined-d6986cc7102b-e03c56caf84a-JavaScript-IU-252.23892.409" />
-      </set>
-    </attachedChunks>
-  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="53544417-b6f2-4a61-8db2-b6e56b90ee17" name="Changes" comment="" />
@@ -151,11 +142,24 @@
       <workItem from="1758303135906" duration="128000" />
       <workItem from="1758304087029" duration="7166000" />
       <workItem from="1758378049605" duration="3521000" />
+      <workItem from="1759263521572" duration="9000" />
+      <workItem from="1759263543238" duration="15956000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/model/src/main/java/org/paradigmas/model/GameWorld.java</url>
+          <line>327</line>
+          <option name="timeStamp" value="14" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

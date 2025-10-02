@@ -5,7 +5,7 @@ public class Bullet extends Entity implements Collidable, Actor, Ephemeral {
     final Facing facing;
     final int damage;
     private final CollisionBox collisionBox;
-    private final Component ephemeralComponent;
+    private final Component ephemeral;
     private final Act act;
     private final static double shootSpeed = 500;
     Bullet(Tank shooter, Facing facing, int damage) {
@@ -17,7 +17,7 @@ public class Bullet extends Entity implements Collidable, Actor, Ephemeral {
                 new Position(shooterCenter.x() - 6/2, shooterCenter.y() - 6/2),
                 6, 6);
 
-        this.ephemeralComponent = new Component();
+        this.ephemeral = new Component();
         this.act = new Act() {
             @Override
             void play(GameWorld world, double deltaTime) {
@@ -35,8 +35,8 @@ public class Bullet extends Entity implements Collidable, Actor, Ephemeral {
                 // si sale del mundo se muere
                 if (collisionBox.position.x() < 0 ||
                         collisionBox.position.y() < 0 ||
-                        collisionBox.position.x() > world.width - collisionBox.width ||
-                        collisionBox.position.y() > world.height - collisionBox.height) {
+                        collisionBox.position.x() > world.getWidth() - collisionBox.width ||
+                        collisionBox.position.y() > world.getHeight() - collisionBox.height) {
                     Bullet.this.getEphemeral().notifyDeath();
                 }
 
@@ -56,7 +56,7 @@ public class Bullet extends Entity implements Collidable, Actor, Ephemeral {
 
     @Override
     public Component getEphemeral() {
-        return ephemeralComponent;
+        return ephemeral;
     }
 
     @Override

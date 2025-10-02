@@ -1,18 +1,17 @@
 package org.paradigmas.model;
 
-public class PowerupGrenade extends Powerup {
+public class PowerupGrenade extends Powerup implements Actor {
     private boolean primed;
     private final Consumption consumption;
+    private final Act act;
 
     PowerupGrenade(Position initialPosition) {
         super(initialPosition);
         this.primed = false;
 
-        final Act parentAct = this.act;
         this.act = new Act() {
             @Override
             void play(GameWorld world, double deltaTime) {
-                parentAct.play(world, deltaTime);
                 if (primed) {
                     for (EnemyTank e : world.getEnemies())
                         e.getEphemeral().notifyDeath();
@@ -33,5 +32,10 @@ public class PowerupGrenade extends Powerup {
     @Override
     public Consumption getConsumption() {
         return consumption;
+    }
+
+    @Override
+    public Act getAct() {
+        return this.act;
     }
 }
