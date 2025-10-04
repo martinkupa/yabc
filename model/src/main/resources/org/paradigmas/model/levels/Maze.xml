@@ -1,0 +1,255 @@
+<?xml version="1.0" ?>
+<levelConfig gameName="BattleCity" version="1.0" levelIndex="1" name="Level 1">
+    <level width="800" height="600" cols="40" rows="30">
+        <players>
+            <player id="player1" type="org.paradigmas.model.PlayerTank" x="770" y="310"/>
+            <player id="player2" type="org.paradigmas.model.PlayerTank" x="710" y="490"/>
+        </players>
+        <enemies>
+            <enemy id="enemy1_18" type="org.paradigmas.model.BasicEnemyTank" x="370" y="30"/>
+            <enemy id="enemy1_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="30"/>
+            <enemy id="enemy2_4" type="org.paradigmas.model.BasicEnemyTank" x="90" y="50"/>
+            <enemy id="enemy5_39" type="org.paradigmas.model.BasicEnemyTank" x="790" y="110"/>
+            <enemy id="enemy6_21" type="org.paradigmas.model.FastEnemyTank" x="430" y="130"/>
+            <enemy id="enemy7_1" type="org.paradigmas.model.BasicEnemyTank" x="30" y="150"/>
+            <enemy id="enemy9_6" type="org.paradigmas.model.ArmoredEnemyTank" x="130" y="190"/>
+            <enemy id="enemy14_1" type="org.paradigmas.model.BasicEnemyTank" x="30" y="290"/>
+            <enemy id="enemy18_6" type="org.paradigmas.model.PowerfulEnemyTank" x="130" y="370"/>
+            <enemy id="enemy26_2" type="org.paradigmas.model.FastEnemyTank" x="50" y="530"/>
+            <enemy id="enemy28_9" type="org.paradigmas.model.PowerfulEnemyTank" x="190" y="570"/>
+        </enemies>
+        <staticObjects>
+            <staticObject type="org.paradigmas.model.BrickTile" x="210" y="30"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="230" y="30"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="590" y="30"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="610" y="30"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="150" y="50"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="170" y="50"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="50"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="210" y="50"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="610" y="50"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="630" y="50"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="650" y="50"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="150" y="70"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="430" y="70"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="450" y="70"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="470" y="70"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="490" y="70"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="510" y="70"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="650" y="70"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="670" y="70"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="130" y="90"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="150" y="90"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="290" y="90"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="310" y="90"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="330" y="90"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="350" y="90"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="370" y="90"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="390" y="90"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="410" y="90"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="510" y="90"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="530" y="90"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="550" y="90"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="670" y="90"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="110" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="130" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="230" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="250" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="270" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="290" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="550" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="570" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="590" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="670" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="690" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="110" y="130"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="210" y="130"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="230" y="130"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="590" y="130"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="610" y="130"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="690" y="130"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="90" y="150"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="110" y="150"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="150"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="210" y="150"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="610" y="150"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="690" y="150"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="710" y="150"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="90" y="170"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="170"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="370" y="170"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="390" y="170"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="410" y="170"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="430" y="170"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="450" y="170"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="470" y="170"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="610" y="170"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="630" y="170"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="710" y="170"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="90" y="190"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="190"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="310" y="190"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="330" y="190"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="350" y="190"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="370" y="190"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="470" y="190"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="490" y="190"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="510" y="190"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="630" y="190"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="710" y="190"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="90" y="210"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="170" y="210"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="210"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="290" y="210"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="310" y="210"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="510" y="210"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="530" y="210"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="630" y="210"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="710" y="210"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="90" y="230"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="170" y="230"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="270" y="230"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="290" y="230"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="530" y="230"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="550" y="230"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="630" y="230"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="650" y="230"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="710" y="230"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="90" y="250"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="170" y="250"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="270" y="250"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="550" y="250"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="570" y="250"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="650" y="250"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="710" y="250"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="90" y="270"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="170" y="270"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="250" y="270"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="270" y="270"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="350" y="270"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="370" y="270"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="390" y="270"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="410" y="270"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="430" y="270"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="570" y="270"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="650" y="270"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="90" y="290"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="170" y="290"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="250" y="290"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="350" y="290"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="430" y="290"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="450" y="290"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="470" y="290"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="570" y="290"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="590" y="290"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="650" y="290"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="90" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="170" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="250" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="330" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="350" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="470" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="590" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="650" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="670" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="90" y="330"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="170" y="330"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="250" y="330"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="330" y="330"/>
+            <staticObject type="org.paradigmas.model.CoreTile" x="390" y="330"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="470" y="330"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="590" y="330"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="670" y="330"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="90" y="350"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="110" y="350"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="170" y="350"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="250" y="350"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="470" y="350"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="570" y="350"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="590" y="350"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="670" y="350"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="110" y="370"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="170" y="370"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="370"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="250" y="370"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="450" y="370"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="470" y="370"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="570" y="370"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="670" y="370"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="110" y="390"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="390"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="250" y="390"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="270" y="390"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="430" y="390"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="450" y="390"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="570" y="390"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="670" y="390"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="110" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="270" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="290" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="310" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="330" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="350" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="370" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="390" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="410" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="430" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="550" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="570" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="650" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="670" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="110" y="430"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="430"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="550" y="430"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="630" y="430"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="650" y="430"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="110" y="450"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="130" y="450"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="450"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="510" y="450"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="530" y="450"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="550" y="450"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="630" y="450"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="130" y="470"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="210" y="470"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="230" y="470"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="450" y="470"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="470" y="470"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="490" y="470"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="510" y="470"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="630" y="470"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="130" y="490"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="150" y="490"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="230" y="490"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="250" y="490"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="430" y="490"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="450" y="490"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="610" y="490"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="630" y="490"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="150" y="510"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="250" y="510"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="270" y="510"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="290" y="510"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="310" y="510"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="330" y="510"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="350" y="510"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="370" y="510"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="390" y="510"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="410" y="510"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="430" y="510"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="590" y="510"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="610" y="510"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="150" y="530"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="170" y="530"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="510" y="530"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="530" y="530"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="550" y="530"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="570" y="530"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="590" y="530"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="470" y="550"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="490" y="550"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="510" y="550"/>
+        </staticObjects>
+    </level>
+</levelConfig>

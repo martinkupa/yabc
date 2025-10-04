@@ -1,0 +1,120 @@
+<?xml version="1.0" ?>
+<levelConfig gameName="BattleCity" version="1.0" levelIndex="1" name="Level 1">
+    <level width="800" height="600" cols="80" rows="60">
+        <players>
+            <player id="player1" type="org.paradigmas.model.PlayerTank" x="560" y="520"/>
+            <player id="player2" type="org.paradigmas.model.PlayerTank" x="200" y="50"/>
+        </players>
+        <enemies>
+            <enemy id="1" type="org.paradigmas.model.BasicEnemyTank" x="360" y="520"/>
+            <enemy id="2" type="org.paradigmas.model.BasicEnemyTank" x="60" y="400"/>
+            <enemy id="3" type="org.paradigmas.model.ArmoredEnemyTank" x="360" y="50"/>
+            <enemy id="4" type="org.paradigmas.model.FastEnemyTank" x="480" y="300"/>
+            <enemy id="5" type="org.paradigmas.model.BasicEnemyTank" x="200" y="200"/>
+        </enemies>
+        <staticObjects>
+            <!-- Bloques de BrickTile (representando muros) -->
+            <staticObject type="org.paradigmas.model.BrickTile" x="0" y="0"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="20" y="0"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="40" y="0"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="60" y="0"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="80" y="0"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="100" y="0"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="120" y="0"/>
+
+            <staticObject type="org.paradigmas.model.BrickTile" x="0" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="20" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="40" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="60" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="80" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="100" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="120" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="140" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="160" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="180" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="200" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="220" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="240" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="260" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="280" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="300" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="320" y="20"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="40" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="60" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="80" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="100" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="120" y="40"/>
+
+            <staticObject type="org.paradigmas.model.BrickTile" x="280" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="300" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="320" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="340" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="360" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="380" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="400" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="420" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="440" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="460" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="480" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="500" y="40"/>
+
+            <staticObject type="org.paradigmas.model.BrickTile" x="620" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="640" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="660" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="680" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="700" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="720" y="40"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="740" y="40"/>
+            <!-- Ahora agregamos otros tipos de bloques en posiciones aleatorias -->
+            <staticObject type="org.paradigmas.model.SteelTile" x="200" y="100"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="220" y="100"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="240" y="100"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="260" y="100"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="300" y="120"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="320" y="120"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="340" y="120"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="360" y="120"/>
+            <!-- Añadimos más elementos CoreTile -->
+            <staticObject type="org.paradigmas.model.CoreTile" x="480" y="240"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="460" y="240"/>
+
+            <staticObject type="org.paradigmas.model.SteelTile" x="480" y="220"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="480" y="260"/>
+            <!-- Agua (WaterTile) para hacer obstáculos -->
+            <staticObject type="org.paradigmas.model.WaterTile" x="100" y="300"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="120" y="300"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="140" y="300"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="160" y="300"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="180" y="300"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="200" y="300"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="540" y="150"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="240" y="300"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="300" y="100"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="320" y="200"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="50" y="360"/>
+            <!-- Más ForestTile para agregar más obstáculos -->
+            <staticObject type="org.paradigmas.model.ForestTile" x="400" y="440"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="420" y="440"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="440" y="440"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="460" y="440"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="480" y="440"/>
+            <!-- Aseguramos que hay una variedad de elementos en el mapa -->
+            <staticObject type="org.paradigmas.model.ForestTile" x="500" y="440"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="520" y="440"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="540" y="440"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="560" y="440"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="580" y="440"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="600" y="440"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="580" y="460"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="600" y="480"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="580" y="500"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="600" y="520"/>
+            <!-- Bloques de BrickTile adicionales -->
+            <staticObject type="org.paradigmas.model.BrickTile" x="640" y="480"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="660" y="480"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="680" y="480"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="700" y="480"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="720" y="480"/>
+        </staticObjects>
+    </level>
+</levelConfig>

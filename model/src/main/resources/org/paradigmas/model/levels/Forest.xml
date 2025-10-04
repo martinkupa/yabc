@@ -1,0 +1,431 @@
+<?xml version="1.0" ?>
+<levelConfig gameName="BattleCity" version="1.0" levelIndex="1" name="Level 1">
+    <level width="800" height="600" cols="40" rows="30">
+        <players>
+            <player id="player1" type="org.paradigmas.model.PlayerTank" x="310" y="550"/>
+            <player id="player2" type="org.paradigmas.model.PlayerTank" x="490" y="590"/>
+        </players>
+        <enemies>
+<!--            <enemy id="enemy1_19" type="org.paradigmas.model.FastEnemyTank" x="390" y="30"/>-->
+<!--            <enemy id="enemy1_22" type="org.paradigmas.model.BasicEnemyTank" x="450" y="30"/>-->
+<!--            <enemy id="enemy1_23" type="org.paradigmas.model.BasicEnemyTank" x="470" y="30"/>-->
+<!--            <enemy id="enemy1_25" type="org.paradigmas.model.BasicEnemyTank" x="510" y="30"/>-->
+<!--            <enemy id="enemy2_17" type="org.paradigmas.model.BasicEnemyTank" x="350" y="50"/>-->
+<!--            <enemy id="enemy3_11" type="org.paradigmas.model.BasicEnemyTank" x="230" y="70"/>-->
+<!--            <enemy id="enemy5_14" type="org.paradigmas.model.BasicEnemyTank" x="290" y="110"/>-->
+<!--            <enemy id="enemy6_28" type="org.paradigmas.model.BasicEnemyTank" x="570" y="130"/>-->
+<!--            <enemy id="enemy9_10" type="org.paradigmas.model.BasicEnemyTank" x="210" y="190"/>-->
+<!--            <enemy id="enemy9_15" type="org.paradigmas.model.BasicEnemyTank" x="310" y="190"/>-->
+<!--            <enemy id="enemy13_14" type="org.paradigmas.model.BasicEnemyTank" x="290" y="270"/>-->
+<!--            <enemy id="enemy13_36" type="org.paradigmas.model.PowerfulEnemyTank" x="730" y="270"/>-->
+<!--            <enemy id="enemy14_4" type="org.paradigmas.model.BasicEnemyTank" x="90" y="290"/>-->
+<!--            <enemy id="enemy14_7" type="org.paradigmas.model.PowerfulEnemyTank" x="150" y="290"/>-->
+<!--            <enemy id="enemy15_12" type="org.paradigmas.model.PowerfulEnemyTank" x="250" y="310"/>-->
+<!--            <enemy id="enemy15_30" type="org.paradigmas.model.PowerfulEnemyTank" x="610" y="310"/>-->
+<!--            <enemy id="enemy17_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="350"/>-->
+<!--            <enemy id="enemy18_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="370"/>-->
+<!--            <enemy id="enemy19_3" type="org.paradigmas.model.BasicEnemyTank" x="70" y="390"/>-->
+<!--            <enemy id="enemy19_12" type="org.paradigmas.model.BasicEnemyTank" x="250" y="390"/>-->
+<!--            <enemy id="enemy19_30" type="org.paradigmas.model.BasicEnemyTank" x="610" y="390"/>-->
+<!--            <enemy id="enemy19_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="390"/>-->
+<!--            <enemy id="enemy20_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="410"/>-->
+<!--            <enemy id="enemy21_27" type="org.paradigmas.model.BasicEnemyTank" x="550" y="430"/>-->
+<!--            <enemy id="enemy21_37" type="org.paradigmas.model.BasicEnemyTank" x="750" y="430"/>-->
+<!--            <enemy id="enemy21_38" type="org.paradigmas.model.BasicEnemyTank" x="770" y="430"/>-->
+<!--            <enemy id="enemy22_8" type="org.paradigmas.model.BasicEnemyTank" x="170" y="450"/>-->
+<!--            <enemy id="enemy22_37" type="org.paradigmas.model.BasicEnemyTank" x="750" y="450"/>-->
+<!--            <enemy id="enemy24_34" type="org.paradigmas.model.BasicEnemyTank" x="690" y="490"/>-->
+<!--            <enemy id="enemy24_35" type="org.paradigmas.model.BasicEnemyTank" x="710" y="490"/>-->
+            <enemy id="enemy25_8" type="org.paradigmas.model.BasicEnemyTank" x="170" y="510"/>
+            <enemy id="enemy26_18" type="org.paradigmas.model.BasicEnemyTank" x="370" y="530"/>
+        </enemies>
+        <staticObjects>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="90" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="110" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="130" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="150" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="170" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="190" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="630" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="650" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="670" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="690" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="710" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="730" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="750" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="10"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="90" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="110" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="130" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="150" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="170" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="630" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="650" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="670" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="690" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="710" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="730" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="750" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="30"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="90" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="110" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="130" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="150" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="170" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="630" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="650" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="670" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="690" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="710" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="730" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="750" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="50"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="70"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="70"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="70"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="70"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="90" y="70"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="110" y="70"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="130" y="70"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="710" y="70"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="730" y="70"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="750" y="70"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="70"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="70"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="90"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="90"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="90"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="90"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="90" y="90"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="110" y="90"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="710" y="90"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="730" y="90"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="750" y="90"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="90"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="90"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="110"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="110"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="110"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="110"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="90" y="110"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="110" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="170" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="210" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="350" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="370" y="110"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="390" y="110"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="730" y="110"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="750" y="110"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="110"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="110"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="130"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="130"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="130"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="130"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="90" y="130"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="170" y="130"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="130"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="210" y="130"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="350" y="130"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="370" y="130"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="390" y="130"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="610" y="130"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="730" y="130"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="750" y="130"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="130"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="130"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="150"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="150"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="150"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="150"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="90" y="150"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="170" y="150"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="150"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="210" y="150"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="350" y="150"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="370" y="150"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="390" y="150"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="490" y="150"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="750" y="150"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="150"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="150"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="170"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="170"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="170"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="170"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="490" y="170"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="510" y="170"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="530" y="170"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="630" y="170"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="750" y="170"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="170"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="170"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="190"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="190"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="190"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="190"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="530" y="190"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="630" y="190"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="650" y="190"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="190"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="190"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="210"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="210"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="210"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="210"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="230" y="210"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="250" y="210"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="530" y="210"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="550" y="210"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="650" y="210"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="670" y="210"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="210"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="210"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="230"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="230"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="230"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="150" y="230"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="170" y="230"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="230" y="230"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="350" y="230"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="370" y="230"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="390" y="230"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="550" y="230"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="670" y="230"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="690" y="230"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="230"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="230"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="250"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="250"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="250"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="130" y="250"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="150" y="250"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="230" y="250"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="350" y="250"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="390" y="250"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="410" y="250"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="430" y="250"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="550" y="250"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="570" y="250"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="690" y="250"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="250"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="270"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="270"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="270"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="130" y="270"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="210" y="270"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="430" y="270"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="450" y="270"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="470" y="270"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="570" y="270"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="270"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="290"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="290"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="290"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="130" y="290"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="210" y="290"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="350" y="290"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="370" y="290"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="470" y="290"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="490" y="290"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="290"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="310"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="310"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="310"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="130" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="210" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="350" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="390" y="310"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="490" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="650" y="310"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="670" y="310"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="310"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="330"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="330"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="130" y="330"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="330"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="290" y="330"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="330" y="330"/>
+            <staticObject type="org.paradigmas.model.CoreTile" x="370" y="330"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="410" y="330"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="650" y="330"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="670" y="330"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="690" y="330"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="330"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="350"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="350"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="130" y="350"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="190" y="350"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="210" y="350"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="290" y="350"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="350" y="350"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="390" y="350"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="410" y="350"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="690" y="350"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="350"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="370"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="370"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="110" y="370"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="130" y="370"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="210" y="370"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="290" y="370"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="310" y="370"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="330" y="370"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="690" y="370"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="370"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="390"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="390"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="390"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="130" y="390"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="330" y="390"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="350" y="390"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="370" y="390"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="390" y="390"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="410" y="390"/>
+            <staticObject type="org.paradigmas.model.WaterTile" x="430" y="390"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="670" y="390"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="690" y="390"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="390"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="410"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="410"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="410"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="130" y="410"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="490" y="410"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="510" y="410"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="670" y="410"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="410"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="430"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="430"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="430"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="230" y="430"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="330" y="430"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="470" y="430"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="490" y="430"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="650" y="430"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="670" y="430"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="430"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="450"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="450"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="450"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="230" y="450"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="250" y="450"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="270" y="450"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="330" y="450"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="350" y="450"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="450" y="450"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="470" y="450"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="630" y="450"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="650" y="450"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="450"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="470"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="470"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="470"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="470"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="270" y="470"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="290" y="470"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="430" y="470"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="470"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="490"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="490"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="490"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="550" y="490"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="490"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="490"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="510"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="510"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="510"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="530" y="510"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="550" y="510"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="750" y="510"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="510"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="510"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="530"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="530"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="530"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="530"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="250" y="530"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="270" y="530"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="290" y="530"/>
+            <staticObject type="org.paradigmas.model.BrickTile" x="310" y="530"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="470" y="530"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="490" y="530"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="510" y="530"/>
+            <staticObject type="org.paradigmas.model.SteelTile" x="530" y="530"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="710" y="530"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="730" y="530"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="750" y="530"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="530"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="530"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="550"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="550"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="550"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="550"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="90" y="550"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="110" y="550"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="130" y="550"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="150" y="550"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="690" y="550"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="710" y="550"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="730" y="550"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="750" y="550"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="550"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="550"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="90" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="110" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="130" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="150" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="170" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="610" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="630" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="650" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="670" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="690" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="710" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="730" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="750" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="570"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="10" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="30" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="50" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="70" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="90" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="110" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="130" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="150" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="170" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="190" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="610" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="630" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="650" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="670" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="690" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="710" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="730" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="750" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="770" y="590"/>
+            <staticObject type="org.paradigmas.model.ForestTile" x="790" y="590"/>
+        </staticObjects>
+    </level>
+</levelConfig>
