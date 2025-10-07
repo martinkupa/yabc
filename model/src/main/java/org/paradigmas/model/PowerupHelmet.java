@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNullByDefault;
 public class PowerupHelmet extends Powerup {
     private final Consumption consumption;
 
-    PowerupHelmet(Position position) {
+    PowerupHelmet(Vector2 position) {
         super(position);
         this.consumption = new Consumption() {
             @Override

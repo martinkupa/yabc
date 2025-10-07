@@ -7,7 +7,7 @@ import org.jetbrains.annotations.NotNullByDefault;
  */
 @NotNullByDefault
 public abstract class Entity {
-    public abstract Position getPosition();
+    public abstract Vector2 getPosition();
 
     /**
      * Accepts a {@link EntityVisitor} and dispatches the call to the most specific

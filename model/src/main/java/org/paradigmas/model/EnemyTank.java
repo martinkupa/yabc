@@ -15,9 +15,9 @@ public abstract class EnemyTank extends Tank implements Actor {
     protected double fireRate;
     protected double timeAction;
     private double shootColdown;
-    private Position lastPosition;
+    private Vector2 lastPosition;
     private double stuckTime;
-    EnemyTank(Position initialPosition, double fireRate, int maxHp, double speed) {
+    EnemyTank(Vector2 initialPosition, double fireRate, int maxHp, double speed) {
         super(initialPosition, 20, 20, speed);
         this.lastPosition = initialPosition;
         this.fireRate = fireRate;
@@ -30,7 +30,7 @@ public abstract class EnemyTank extends Tank implements Actor {
         this.act = createAct();
     }
 
-    static EnemyTank createRandomEnemyTank(Position initialPosition) {
+    static EnemyTank createRandomEnemyTank(Vector2 initialPosition) {
         var r = Math.random();
         if (r < 0.50) return new Basic(initialPosition);
         if (r < 0.80) return new Fast(initialPosition);
@@ -52,7 +52,7 @@ public abstract class EnemyTank extends Tank implements Actor {
                 getCollisionBox().position = getPosition().add(getFacing().direction.scale(speed * deltaTime));
                 getCollisionBox().position = world.clampBoxToBounds(getCollisionBox());
 
-                Position current = EnemyTank.this.getPosition();
+                Vector2 current = EnemyTank.this.getPosition();
                 if (current.equals(lastPosition))
                     stuckTime += deltaTime;
                 else
@@ -97,7 +97,7 @@ public abstract class EnemyTank extends Tank implements Actor {
     }
 
     public static class Basic extends EnemyTank {
-        Basic(Position initialPosition) {
+        Basic(Vector2 initialPosition) {
             super(initialPosition, 1.0, 1, 200);
         }
 
@@ -113,7 +113,7 @@ public abstract class EnemyTank extends Tank implements Actor {
     }
 
     public static class Armored extends EnemyTank {
-        Armored(Position initialPosition) {
+        Armored(Vector2 initialPosition) {
             super(initialPosition, 1.0, 3, 200);
         }
 
@@ -129,7 +129,7 @@ public abstract class EnemyTank extends Tank implements Actor {
     }
 
     public static class Fast extends EnemyTank {
-        Fast(Position initialPosition) {
+        Fast(Vector2 initialPosition) {
             super(initialPosition, 1.0, 2, 300.0);
         }
 
@@ -145,7 +145,7 @@ public abstract class EnemyTank extends Tank implements Actor {
     }
 
     public static class Powerful extends EnemyTank {
-        Powerful(Position initialPosition) {
+        Powerful(Vector2 initialPosition) {
             super(initialPosition, 1 / 2f, 2, 200);
         }
 

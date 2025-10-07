@@ -15,7 +15,7 @@ public class PlayerTank extends Tank implements Actor {
     private final Map<PlayerEffect, Double> activeEffects;
     private final Act act;
 
-    public PlayerTank(Position position) {
+    public PlayerTank(Vector2 position) {
         super(position, 20, 20, 250);
         this.activeEffects = new HashMap<>();
         this.act = createAct();

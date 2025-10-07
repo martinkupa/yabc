@@ -14,7 +14,7 @@ public abstract class Tank extends Entity implements Killable, Collidable {
     protected Component killable;
     private Facing facing;
 
-    Tank(Position initialPosition, int width, int height, double speed) {
+    Tank(Vector2 initialPosition, int width, int height, double speed) {
         this.collisionBox = new CollisionBox(initialPosition, width, height);
         this.facing = Facing.DOWN;
         this.speed = speed;
@@ -40,7 +40,7 @@ public abstract class Tank extends Entity implements Killable, Collidable {
     }
 
     @Override
-    public Position getPosition() {
+    public Vector2 getPosition() {
         return getCollisionBox().position;
     }
 

@@ -7,7 +7,7 @@ import org.jetbrains.annotations.NotNullByDefault;
  */
 @NotNullByDefault
 public class SteelTile extends Tile {
-    SteelTile(Position position) {
+    SteelTile(Vector2 position) {
         super(position, 20, 20);
     }
 

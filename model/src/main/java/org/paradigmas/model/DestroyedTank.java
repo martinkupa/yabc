@@ -4,7 +4,7 @@ import org.jetbrains.annotations.NotNullByDefault;
 
 @NotNullByDefault
 public class DestroyedTank extends Tile {
-    DestroyedTank(Position initialPosition) {
+    DestroyedTank(Vector2 initialPosition) {
         super(initialPosition, 20, 20);
     }
 

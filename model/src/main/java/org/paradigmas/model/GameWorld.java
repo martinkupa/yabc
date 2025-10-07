@@ -366,9 +366,9 @@ public class GameWorld {
      * Constrain a collision box to the stage bounds and return the clamped position.
      *
      * @param box the collision box to clamp
-     * @return a {@link Position} representing the clamped box position
+     * @return a {@link Vector2} representing the clamped box position
      */
-    Position clampBoxToBounds(CollisionBox box) {
+    Vector2 clampBoxToBounds(CollisionBox box) {
         return currentStage.clampBoxToBounds(box);
     }
 
@@ -431,7 +431,7 @@ public class GameWorld {
             return;
 
         currentStage.spawnCountdown = currentStage.spawnCooldown;
-        var pos = currentStage.findValidPosition(Position.ZERO, new Position(currentStage.WIDTH, 20 * 3));
+        var pos = currentStage.findValidPosition(Vector2.ZERO, new Vector2(currentStage.WIDTH, 20 * 3));
         if (pos == null)
             return;
         var enemy = EnemyTank.createRandomEnemyTank(pos);
@@ -450,7 +450,7 @@ public class GameWorld {
 
         int choose = RNG.nextInt(3);
         Powerup p;
-        Position spawnPos = currentStage.findValidPosition();
+        Vector2 spawnPos = currentStage.findValidPosition();
         switch (choose) {
             case 0 -> p = new PowerupGrenade(spawnPos);
             case 1 -> p = new PowerupHelmet(spawnPos);

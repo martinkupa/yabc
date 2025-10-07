@@ -17,7 +17,7 @@ public abstract class Powerup extends Entity implements Consumable, Collidable {
     @Nullable
     protected Consumption consumption;
 
-    Powerup(Position intialPosition) {
+    Powerup(Vector2 intialPosition) {
         this.collisionBox = new CollisionBox(intialPosition, 20, 20);
     }
 
@@ -27,7 +27,7 @@ public abstract class Powerup extends Entity implements Consumable, Collidable {
     }
 
     @Override
-    public Position getPosition() {
+    public Vector2 getPosition() {
         return getCollisionBox().position;
     }
 

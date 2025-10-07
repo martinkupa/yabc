@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNullByDefault;
 public class CoreTile extends Tile implements Killable {
     private final Component killableComponent;
 
-    CoreTile(Position position) {
+    CoreTile(Vector2 position) {
         super(position, 20, 20);
         this.killableComponent = new Component(1);
     }

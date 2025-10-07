@@ -70,6 +70,7 @@ public class GameDocument extends CustomFXMLDocument {
         }
 
         this.gameRenderer = new GameRenderer();
+        gameRenderer.preloadAssets();
         this.controls = new HashMap<>();
         initControls();
     }

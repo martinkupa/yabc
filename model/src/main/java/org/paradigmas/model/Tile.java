@@ -10,7 +10,7 @@ public abstract class Tile extends Entity implements Collidable {
 
     private final CollisionBox hitbox;
 
-    Tile(Position initialPosition, int width, int height) {
+    Tile(Vector2 initialPosition, int width, int height) {
         this.hitbox = new CollisionBox(initialPosition, width, height);
     }
 
@@ -20,7 +20,7 @@ public abstract class Tile extends Entity implements Collidable {
     }
 
     @Override
-    public Position getPosition() {
+    public Vector2 getPosition() {
         return getCollisionBox().position;
     }
 

@@ -10,7 +10,7 @@ public class PowerupStar extends Powerup {
 
     private final Consumption consumption;
 
-    PowerupStar(Position position) {
+    PowerupStar(Vector2 position) {
         super(position);
         this.consumption = new Consumption() {
             @Override

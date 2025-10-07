@@ -4,7 +4,7 @@ import org.jetbrains.annotations.NotNullByDefault;
 
 @NotNullByDefault
 public class ForestTile extends Tile {
-    ForestTile(Position position) {
+    ForestTile(Vector2 position) {
         super(position, 20, 20);
     }
 

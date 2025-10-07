@@ -4,11 +4,11 @@ import org.jetbrains.annotations.NotNullByDefault;
 
 @NotNullByDefault
 public enum Facing {
-    UP(new Position(0, -1)), DOWN(new Position(0, 1)), LEFT(new Position(-1, 0)), RIGHT(new Position(1, 0));
+    UP(new Vector2(0, -1)), DOWN(new Vector2(0, 1)), LEFT(new Vector2(-1, 0)), RIGHT(new Vector2(1, 0));
 
-    public final Position direction;
+    public final Vector2 direction;
 
-    Facing(Position direction) {
+    Facing(Vector2 direction) {
         assert direction.getNorm() == 1;
         this.direction = direction;
     }

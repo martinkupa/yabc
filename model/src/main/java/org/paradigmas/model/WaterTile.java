@@ -4,7 +4,7 @@ import org.jetbrains.annotations.NotNullByDefault;
 
 @NotNullByDefault
 public class WaterTile extends Tile {
-    WaterTile(Position position) {
+    WaterTile(Vector2 position) {
         super(position, 20, 20);
     }
 

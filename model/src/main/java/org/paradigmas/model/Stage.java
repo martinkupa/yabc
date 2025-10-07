@@ -56,10 +56,10 @@ class Stage {
     }
 
     @Contract(pure = true)
-    Position clampBoxToBounds(final CollisionBox box) {
+    Vector2 clampBoxToBounds(final CollisionBox box) {
         int clampedX = Math.clamp(box.position.x(), 0, this.WIDTH - box.width);
         int clampedY = Math.clamp(box.position.y(), 0, this.HEIGHT - box.height);
-        return new Position(clampedX, clampedY);
+        return new Vector2(clampedX, clampedY);
     }
 
 
@@ -67,10 +67,10 @@ class Stage {
      * Search for a random, non-colliding position inside the stage. The method performs a
      * bounded number of attempts and returns {@code null} when no valid location is found.
      *
-     * @return a valid {@link Position} for spawning or {@code null} if none found.
+     * @return a valid {@link Vector2} for spawning or {@code null} if none found.
      */
-    @Nullable Position findValidPosition() {
-        return findValidPosition(Position.ZERO, new Position(WIDTH, HEIGHT));
+    @Nullable Vector2 findValidPosition() {
+        return findValidPosition(Vector2.ZERO, new Vector2(WIDTH, HEIGHT));
     }
 
     /**
@@ -78,10 +78,10 @@ class Stage {
      * The method performs a bounded number of attempts and returns {@code null} when no
      * valid location is found.
      *
-     * @return a valid {@link Position} for spawning or {@code null} if none found
+     * @return a valid {@link Vector2} for spawning or {@code null} if none found
      * @throws IllegalArgumentException if topLeft and bottomRight are swapped.
      */
-    @Nullable Position findValidPosition(Position topLeft, Position bottomRight) throws IllegalArgumentException {
+    @Nullable Vector2 findValidPosition(Vector2 topLeft, Vector2 bottomRight) throws IllegalArgumentException {
         final int MAX_ATTEMPTS = 15;
         final int sideLength = 20;
         int attemps = 0;
@@ -89,7 +89,7 @@ class Stage {
         CollisionBox box;
         do {
             valid = true;
-            var randomPosition = new Position(rng.nextInt(topLeft.x(), bottomRight.x()), rng.nextInt(topLeft.y(), bottomRight.y()));
+            var randomPosition = new Vector2(rng.nextInt(topLeft.x(), bottomRight.x()), rng.nextInt(topLeft.y(), bottomRight.y()));
             box = new CollisionBox(randomPosition, sideLength, sideLength);
             box.position = clampBoxToBounds(box);
 

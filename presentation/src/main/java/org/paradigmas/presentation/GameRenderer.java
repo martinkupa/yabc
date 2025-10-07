@@ -34,6 +34,36 @@ class GameRenderer {
     }
 
     /**
+     * Loads all assets ahead of time.
+     */
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    public void preloadAssets() {
+        loadImg("sprites/Player1Tank0_20x20.png");
+        loadImg("sprites/Player1Tank1_20x20.png");
+        loadImg("sprites/Player2Tank0_20x20.png");
+        loadImg("sprites/Player2Tank1_20x20.png");
+        loadImg("sprites/invulnerableRing20x20.png");
+        loadImg("sprites/EnemyTankFast0_20x20.png");
+        loadImg("sprites/EnemyTankFast1_20x20.png");
+        loadImg("sprites/EnemyTankRegular0_20x20.png");
+        loadImg("sprites/EnemyTankRegular1_20x20.png");
+        loadImg("sprites/EnemyTankPowerful0_20x20.png");
+        loadImg("sprites/EnemyTankPowerful1_20x20.png");
+        loadImg("sprites/EnemyTankHeavy0_20x20.png");
+        loadImg("sprites/EnemyTankHeavy1_20x20.png");
+        loadImg("sprites/PowerUp-Star20x20.png");
+        loadImg("sprites/PowerUp-Grenade20x20.png");
+        loadImg("sprites/PowerUp-Helmet20x20.png");
+        loadImg("sprites/TankDestroyed_20x20.png");
+        loadImg("sprites/Forest20x20.png");
+        loadImg("sprites/SteelBlock20x20.png");
+        loadImg("sprites/BrickBlock20x20.png");
+        loadImg("sprites/Water20x20.png");
+        loadImg("sprites/base20x20.png");
+        loadImg("sprites/Shot.png");
+    }
+
+    /**
      * A helper method to programmatically generate a fallback sprite.
      */
     @Contract(pure = true)
@@ -74,8 +104,6 @@ class GameRenderer {
             img = new Image(GameRenderer.class.getResourceAsStream(url));
         } catch (NullPointerException e) {
             img = nullSprite;
-            // TODO Proper logging
-            //System.out.println("Could not load image: " + url);
         }
         spriteCache.put(url, img);
         return img;

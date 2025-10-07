@@ -11,7 +11,7 @@ public class PowerupGrenade extends Powerup implements Actor {
     private final Act act;
     private boolean primed;
 
-    PowerupGrenade(Position initialPosition) {
+    PowerupGrenade(Vector2 initialPosition) {
         super(initialPosition);
         this.primed = false;
 

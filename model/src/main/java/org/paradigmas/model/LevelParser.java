@@ -20,7 +20,7 @@ import java.util.List;
  * and {@code x} and {@code y} (integer coordinates).</p>
  *
  * <p>The class instantiates entities via reflection: it looks for a constructor
- * that accepts a {@link Position} and invokes it.</p>
+ * that accepts a {@link Vector2} and invokes it.</p>
  */
 @NotNullByDefault
 public class LevelParser {
@@ -72,7 +72,7 @@ public class LevelParser {
             for (int i = 0; i < nodeList.getLength(); i++) {
                 Element element = (Element) nodeList.item(i);
                 String type = element.getAttribute("type");
-                Position position = new Position(
+                Vector2 position = new Vector2(
                         Integer.parseInt(element.getAttribute("x")),
                         Integer.parseInt(element.getAttribute("y"))
                 );
@@ -98,10 +98,10 @@ public class LevelParser {
      * @throws LevelParsingException if the class cannot be found, does not have the expected
      *                               constructor, or instantiation fails.
      */
-    private static Entity createEntity(String type, Position position) throws LevelParsingException {
+    private static Entity createEntity(String type, Vector2 position) throws LevelParsingException {
         try {
             Class<?> clazz = Class.forName(type);
-            Constructor<?> constructor = clazz.getDeclaredConstructor(Position.class);
+            Constructor<?> constructor = clazz.getDeclaredConstructor(Vector2.class);
             return (Entity) constructor.newInstance(position);
         } catch (Exception e) {
             throw new LevelParsingException("Error creating entity of type: " + type, e);

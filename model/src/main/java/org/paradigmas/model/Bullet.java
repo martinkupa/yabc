@@ -34,7 +34,7 @@ public class Bullet extends Entity implements Collidable, Actor, Ephemeral {
         return new Act() {
             @Override
             void play(GameWorld world, double deltaTime) {
-                Position displacement = facing.direction.scale(SHOOT_SPEED * deltaTime);
+                Vector2 displacement = facing.direction.scale(SHOOT_SPEED * deltaTime);
                 collisionBox.position = collisionBox.position.add(displacement);
                 if (!world.isBoxInBounds(collisionBox))
                     getEphemeral().notifyDeath();
@@ -58,7 +58,7 @@ public class Bullet extends Entity implements Collidable, Actor, Ephemeral {
     }
 
     @Override
-    public Position getPosition() {
+    public Vector2 getPosition() {
         return getCollisionBox().position;
     }
 

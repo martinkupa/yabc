@@ -17,9 +17,9 @@ public class CollisionBox {
     /**
      * Top left corner
      */
-    Position position;
+    Vector2 position;
 
-    CollisionBox(Position position, int width, int height) {
+    CollisionBox(Vector2 position, int width, int height) {
         this.position = position;
         this.width = width;
         this.height = height;
@@ -31,7 +31,7 @@ public class CollisionBox {
      * @return the position of the midpoint as a Vector2
      */
     @Contract(pure = true)
-    static Position computeMidpoint(final CollisionBox box1, final CollisionBox box2) {
+    static Vector2 computeMidpoint(final CollisionBox box1, final CollisionBox box2) {
         return box1.getCenter().add(box2.getCenter()).scale(1 / 2f);
     }
 
@@ -41,17 +41,17 @@ public class CollisionBox {
      * @return an array of two vectors. The first is Top-left, the second is bottom-right.
      */
     @Contract(pure = true)
-    private static Position[] computeOverlap(final CollisionBox box1, final CollisionBox box2) {
+    private static Vector2[] computeOverlap(final CollisionBox box1, final CollisionBox box2) {
         if (!box1.isColliding(box2))
-            return new Position[]{Position.ZERO, Position.ZERO};
+            return new Vector2[]{Vector2.ZERO, Vector2.ZERO};
 
         var cornersBox1 = box1.getCorners();
         var cornersBox2 = box2.getCorners();
 
-        var topLeftOverlap = new Position(Math.max(cornersBox1[0].x(), cornersBox2[0].x()), Math.max(cornersBox1[0].y(), cornersBox2[0].y()));
-        var bottomRightOverlap = new Position(Math.min(cornersBox1[1].x(), cornersBox2[1].x()), Math.min(cornersBox1[2].y(), cornersBox2[2].y()));
+        var topLeftOverlap = new Vector2(Math.max(cornersBox1[0].x(), cornersBox2[0].x()), Math.max(cornersBox1[0].y(), cornersBox2[0].y()));
+        var bottomRightOverlap = new Vector2(Math.min(cornersBox1[1].x(), cornersBox2[1].x()), Math.min(cornersBox1[2].y(), cornersBox2[2].y()));
 
-        return new Position[]{topLeftOverlap, bottomRightOverlap};
+        return new Vector2[]{topLeftOverlap, bottomRightOverlap};
     }
 
     /**
@@ -60,9 +60,9 @@ public class CollisionBox {
      * @return an array of two Vector2, the first element corresponds to box1's displacement, the second to box2's.
      */
     @Contract(pure = true)
-    static Position[] computeDisplacements(final CollisionBox box1, final CollisionBox box2, DisplacementDirection direction) {
+    static Vector2[] computeDisplacements(final CollisionBox box1, final CollisionBox box2, DisplacementDirection direction) {
         if (!box1.isColliding(box2)) {
-            return new Position[]{Position.ZERO, Position.ZERO};
+            return new Vector2[]{Vector2.ZERO, Vector2.ZERO};
         }
 
         var overlapCorners = computeOverlap(box1, box2);
@@ -71,7 +71,7 @@ public class CollisionBox {
 
         var overlapDiagonal = bottomRight.subtract(topLeft);
 
-        var displacement = Position.ZERO;
+        var displacement = Vector2.ZERO;
         switch (direction) {
             case HORIZONTAL -> displacement = overlapDiagonal.setY(0);
             case VERTICAL -> displacement = overlapDiagonal.setX(0);
@@ -84,14 +84,14 @@ public class CollisionBox {
         int signX = (int) Math.signum(centerDiff.x());
         int signY = (int) Math.signum(centerDiff.y());
 
-        var box1Disp = new Position(signX * (displacement.x() / 2), signY * (displacement.y() / 2));
-        var box2Disp = new Position(-box1Disp.x(), -box1Disp.y());
+        var box1Disp = new Vector2(signX * (displacement.x() / 2), signY * (displacement.y() / 2));
+        var box2Disp = new Vector2(-box1Disp.x(), -box1Disp.y());
 
-        return new Position[]{box1Disp, box2Disp};
+        return new Vector2[]{box1Disp, box2Disp};
     }
 
     @Contract(pure = true)
-    boolean contains(Position point) {
+    boolean contains(Vector2 point) {
         return this.position.x() < point.x() && point.x() < this.position.x() + this.width &&
                 this.position.y() < point.y() && point.y() < this.position.y() + this.height;
     }
@@ -105,13 +105,13 @@ public class CollisionBox {
     }
 
     @Contract(pure = true)
-    Position getCenter() {
-        return position.add(new Position(width / 2, height / 2));
+    Vector2 getCenter() {
+        return position.add(new Vector2(width / 2, height / 2));
     }
 
     @Contract(pure = true)
-    Position[] getCorners() {
-        return new Position[]{position, position.add(width, 0), position.add(0, height), position.add(width, height)};
+    Vector2[] getCorners() {
+        return new Vector2[]{position, position.add(width, 0), position.add(0, height), position.add(width, height)};
     }
 
     /**
@@ -124,7 +124,7 @@ public class CollisionBox {
     @Contract(mutates = "this")
     CollisionBox displaceIfOverlapping(final CollisionBox inmovable) {
         if (!this.isColliding(inmovable)) return this;
-        Position[] disps = computeDisplacements(this, inmovable, DisplacementDirection.SHORTEST);
+        Vector2[] disps = computeDisplacements(this, inmovable, DisplacementDirection.SHORTEST);
         this.position = this.position.add(disps[0].scale(2));
         return this;
     }
