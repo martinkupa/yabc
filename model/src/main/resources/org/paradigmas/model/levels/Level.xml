@@ -6,11 +6,11 @@
             <player id="player2" type="org.paradigmas.model.PlayerTank" x="200" y="50"/>
         </players>
         <enemies>
-            <enemy id="1" type="org.paradigmas.model.BasicEnemyTank" x="360" y="520"/>
-            <enemy id="2" type="org.paradigmas.model.BasicEnemyTank" x="60" y="400"/>
+            <enemy id="1" type="org.paradigmas.model.EnemyTank.BasicEnemyTank" x="360" y="520"/>
+            <enemy id="2" type="org.paradigmas.model.EnemyTank.BasicEnemyTank" x="60" y="400"/>
             <enemy id="3" type="org.paradigmas.model.ArmoredEnemyTank" x="360" y="50"/>
-            <enemy id="4" type="org.paradigmas.model.FastEnemyTank" x="480" y="300"/>
-            <enemy id="5" type="org.paradigmas.model.BasicEnemyTank" x="200" y="200"/>
+            <enemy id="4" type="org.paradigmas.model.EnemyTank.FastEnemyTank" x="480" y="300"/>
+            <enemy id="5" type="org.paradigmas.model.EnemyTank.BasicEnemyTank" x="200" y="200"/>
         </enemies>
         <staticObjects>
             <!-- Bloques de BrickTile (representando muros) -->

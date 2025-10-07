@@ -4,56 +4,72 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
 import javafx.util.Duration;
 import javafx.util.Pair;
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
 import org.paradigmas.model.*;
+import org.paradigmas.model.ConstraintViolationException.Constraint;
 
-import java.util.*;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
+@NotNullByDefault
 public class GameDocument extends CustomFXMLDocument {
     private static final int WIDTH = 800;
     private static final int HEIGHT = 640;
+    /**
+     * In ms/frame
+     */
+    private static final double FRAME_RATE = 1000 / 60f;
 
-    private GameWorld world;
-    private GameRenderer gameRenderer;
-    /** In ms/frame */
-    private static final double FRAME_RATE = 1000/60f;
-    private long lastUpdate;
-    private final Timeline timeline;
-    @FXML private Button menuButton;
-
+    private final GameRenderer gameRenderer;
     private final SoundManager sounds;
-
-    private StackPane finalScreen;
-    private Label finalScreenLabel;
-    private Button finalScreenButton;
-    private final EventHandler<MouseEvent> handleMenuButtonClick;
-
+    private final Timeline timeline;
     private final Map<KeyCode, Pair<Integer, PlayerAction>> controls;
+    @Nullable
+    private GameWorld world;
+    private long lastUpdate;
+    @FXML
+    private Button menuButton;
+    @FXML
+    private Group canvas;
+    @FXML
+    private VBox popup;
+    @FXML
+    private Label popupLabel;
 
-    public GameDocument(EventHandler<MouseEvent> handleMenuButtonClick) {
-        this.handleMenuButtonClick = handleMenuButtonClick;
-        this.timeline = new Timeline(new KeyFrame(Duration.millis(FRAME_RATE), e -> renderGame()));
+    /**
+     * Constructs a document on which to display a GameWorld.
+     *
+     * @param handleMenuButtonClick Called when the goBack button is clicked.
+     * @throws IOException If an exception occurs when loading game resources.
+     */
+    public GameDocument(EventHandler<MouseEvent> handleMenuButtonClick) throws IOException {
+        this.timeline = new Timeline(new KeyFrame(Duration.millis(FRAME_RATE), e -> loop()));
+        this.lastUpdate = 0;
         timeline.setCycleCount(Timeline.INDEFINITE);
         loadFromFXML("game");
 
         this.menuButton.setOnMouseClicked(handleMenuButtonClick);
 
-        this.lastUpdate = System.nanoTime();
-        this.sounds = new SoundManager();
+        try {
+            this.sounds = new SoundManager();
+        } catch (Exception e) {
+            throw new IOException(e);
+        }
 
         this.gameRenderer = new GameRenderer();
-        createFinalScreen();
         this.controls = new HashMap<>();
         initControls();
     }
@@ -62,21 +78,14 @@ public class GameDocument extends CustomFXMLDocument {
     @Override
     public void shown(Scene scene) {
         scene.setFill(Color.BLACK);
-        world.addGameEventListener(event -> {
-            switch (event) {
-                case SHOOT -> sounds.play(SoundManager.Sound.SHOOT);
-                case TANK_DESTROYED -> sounds.play(SoundManager.Sound.TANK_DESTROYED);
-                case BASE_DESTROYED -> sounds.play(SoundManager.Sound.BASE_DESTROYED);
-                case ARMOR_HIT -> sounds.play(SoundManager.Sound.ARMOR_HIT);
-                case STEEL_HIT -> sounds.play(SoundManager.Sound.STEEL_HIT);
-                case BRICK_DESTROYED -> sounds.play(SoundManager.Sound.BRICK_DESTROYED);
-            }
-        });
-
+        CustomFXMLDocument.resize(scene, WIDTH, HEIGHT, false);
+        if (world == null)
+            return;
+        popup.setVisible(false);
+        world.addGameEventListener(this::onGameEvent);
         scene.addEventFilter(KeyEvent.KEY_PRESSED, this::onKeyPressed);
         sounds.startMusic();
-        CustomFXMLDocument.resize(scene, WIDTH, HEIGHT, false);
-        System.out.println("Shown gamedocument");
+        this.lastUpdate = System.currentTimeMillis();
         timeline.playFromStart();
         this.setFocusTraversable(true);
         this.requestFocus();
@@ -84,73 +93,32 @@ public class GameDocument extends CustomFXMLDocument {
 
     @Override
     public void hiddden(Scene scene) {
-        System.out.println("Hidden gamedocument");
         sounds.stopMusic();
         timeline.stop();
         scene.removeEventFilter(KeyEvent.KEY_PRESSED, this::onKeyPressed);
         this.world = null;
     }
 
-    private void renderGame() {
-        long now = System.nanoTime();
-        if (lastUpdate > 0) {
-            double deltaTime = (now - lastUpdate) /1_000_000_000.0;
-            world.advance(deltaTime);
-        }
+    private void loop() {
+        assert world != null;
+
+        long now = System.currentTimeMillis();
+        double deltaTime = (now - lastUpdate) / 1000.0;
+        world.advance(deltaTime);
         lastUpdate = now;
 
-        // revisar estados de juego
-        if (world.isGameWon()) {
+        boolean gameOver = world.isGameWon() || world.isGameLost();
+        if (gameOver) {
             timeline.stop();
-            showFinalScreen("VICTORIA"); // true -> botón vuelve al menú
+            sounds.stopMusic();
+            popupLabel.setText(world.isGameWon() ? "Victoria!" : "Game over!");
+            popup.setVisible(true);
             return;
         }
 
-        if (world.isGameLost()) {
-            System.out.println("perdiste");
-            timeline.stop();
-            showFinalScreen("GAME OVER");
-            return;
-        }
+        canvas.getChildren().clear();
+        gameRenderer.render(canvas, world);
 
-        this.getChildren().clear();
-        gameRenderer.render(this, world);
-
-    }
-
-    private void createFinalScreen() {
-        finalScreen = new StackPane();
-        finalScreen.setPrefSize(WIDTH, HEIGHT);
-
-        finalScreen.setStyle("-fx-background-color: rgba(0,0,0,0.65);");
-        finalScreenLabel = new Label();
-        finalScreenLabel.setFont(new Font(48));
-        finalScreenLabel.setStyle("-fx-text-fill: white; -fx-font-weight: bold;");
-        finalScreenButton = new Button("Volver al menú");
-        finalScreenButton.setMinWidth(180);
-
-        VBox vbox = new VBox(20, finalScreenLabel, finalScreenButton);
-        vbox.setMouseTransparent(false);
-        vbox.setMaxWidth(400);
-        vbox.setStyle("-fx-alignment: center;");
-        finalScreen.getChildren().add(vbox);
-
-    }
-
-
-    private void showFinalScreen(String text) {
-        finalScreenLabel.setText(text);
-        finalScreenButton.setOnMouseClicked(evt -> {
-            handleMenuButtonClick.handle(new MouseEvent(
-                    MouseEvent.MOUSE_CLICKED, 0,0,0,0,
-                    null, 1, false, false, false, false,
-                    false, false, false, false, false, false, null
-            ));
-        });
-
-        if (!this.getChildren().contains(finalScreen)) {
-            this.getChildren().add(finalScreen);
-        }
     }
 
     private void initControls() {
@@ -169,18 +137,24 @@ public class GameDocument extends CustomFXMLDocument {
     }
 
     private void onKeyPressed(KeyEvent e) {
+        if (world == null)
+            return;
+
         var action = controls.get(e.getCode());
         if (action == null)
             return;
 
-        var player = world.getPlayerById(action.getKey());
-        if (player == null)
+        PlayerTank player = null;
+        try {
+            player = world.getPlayerById(action.getKey());
+        } catch (IllegalArgumentException ex) {
             return;
+        }
 
         try {
             world.submitPlayerAction(player, action.getValue());
         } catch (ConstraintViolationException ex) {
-            if (ex.cause != ConstraintViolationException.Constraint.DEAD_PLAYER_PERFORMED_ACTION)
+            if (ex.cause != Constraint.DEAD_PLAYER_PERFORMED_ACTION)
                 throw new RuntimeException(ex);
         }
     }
@@ -189,4 +163,14 @@ public class GameDocument extends CustomFXMLDocument {
         this.world = world;
     }
 
+    private void onGameEvent(GameEvent event) {
+        switch (event) {
+            case SHOOT -> sounds.play(SoundManager.Sound.SHOOT);
+            case TANK_DESTROYED -> sounds.play(SoundManager.Sound.TANK_DESTROYED);
+            case BASE_DESTROYED -> sounds.play(SoundManager.Sound.BASE_DESTROYED);
+            case ARMOR_HIT -> sounds.play(SoundManager.Sound.ARMOR_HIT);
+            case STEEL_HIT -> sounds.play(SoundManager.Sound.STEEL_HIT);
+            case BRICK_DESTROYED -> sounds.play(SoundManager.Sound.BRICK_DESTROYED);
+        }
+    }
 }

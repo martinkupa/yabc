@@ -4,44 +4,55 @@ import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
-import org.paradigmas.model.*;
+import org.jetbrains.annotations.NotNull;
+import org.paradigmas.model.GameWorld;
+import org.paradigmas.model.LevelParsingException;
 
 import java.io.IOException;
 
 public class App extends Application {
     private DocumentManager documentManager;
 
+    public static void main(String[] args) {
+        launch();
+    }
+
     @Override
     public void start(Stage stage) {
         EventHandler<MouseEvent> goToMenu = event -> documentManager.switchDocument(MenuDocument.class);
 
-        var gameDocument = new GameDocument(goToMenu);
+        GameDocument gameDocument = null;
+        try {
+            gameDocument = new GameDocument(goToMenu);
+        } catch (IOException e) {
+            throw new Error(e);
+        }
 
-        EventHandler<MouseEvent> goToGameSingle = event -> {
-            try {
-                gameDocument.setWorld(new GameWorld(1));
-            } catch (LevelParsingException e) {
-                throw new RuntimeException(e);
-            }
-            documentManager.switchDocument(GameDocument.class);
-        };
-        EventHandler<MouseEvent> goToGameTwo = event -> {
-            try {
-                gameDocument.setWorld(new GameWorld(2));
-            } catch (LevelParsingException e) {
-                throw new RuntimeException(e);
-            }
-            documentManager.switchDocument(GameDocument.class);
-        };
+        var goToGameSingle = constructGoToGameLambda(gameDocument, 1);
+        var goToGameTwo = constructGoToGameLambda(gameDocument, 2);
+
         EventHandler<MouseEvent> exit = event -> documentManager.close();
-        documentManager = new DocumentManager(stage, new MenuDocument(goToGameSingle, goToGameTwo, exit));
-        documentManager.registerDocument(gameDocument);
+        MenuDocument menuDocument = null;
+        try {
+            menuDocument = new MenuDocument(goToGameSingle, goToGameTwo, exit);
+        } catch (IOException e) {
+            throw new Error(e);
+        }
 
+        documentManager = new DocumentManager(stage, menuDocument);
+        documentManager.registerDocument(gameDocument);
         documentManager.show();
     }
 
-    public static void main(String[] args) {
-        launch();
+    private EventHandler<MouseEvent> constructGoToGameLambda(@NotNull GameDocument gameDocument, int players) {
+        return event -> {
+            try {
+                gameDocument.setWorld(new GameWorld(players));
+            } catch (LevelParsingException e) {
+                throw new Error(e);
+            }
+            documentManager.switchDocument(GameDocument.class);
+        };
     }
 
 }

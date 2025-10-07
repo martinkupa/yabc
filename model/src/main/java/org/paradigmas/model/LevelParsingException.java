@@ -1,6 +1,12 @@
 package org.paradigmas.model;
 
-public class LevelParsingException extends Exception{
+/**
+ * Specific exception used for errors during level parsing/creation.
+ *
+ * <p>Used to encapsulate any {@link Exception} thrown while reading resources,
+ * parsing XML, or instantiating classes via reflection.</p>
+ */
+public class LevelParsingException extends Exception {
 
     public LevelParsingException() {
         super();

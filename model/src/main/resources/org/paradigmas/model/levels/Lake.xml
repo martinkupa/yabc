@@ -2,14 +2,14 @@
 <levelConfig gameName="BattleCity" version="1.0" levelIndex="1" name="Level 1">
     <level width="800" height="600" cols="40" rows="30">
         <players>
-            <player id="player1" type ="org.paradigmas.model.PlayerTank" x="290" y="470"/>
-            <player id="player2" type ="org.paradigmas.model.PlayerTank" x="390" y="470"/>
+            <player id="player1" type="org.paradigmas.model.PlayerTank" x="290" y="470"/>
+            <player id="player2" type="org.paradigmas.model.PlayerTank" x="390" y="470"/>
         </players>
         <enemies>
-            <enemy id="enemy5_8" type="org.paradigmas.model.BasicEnemyTank" x="170" y="110"/>
-            <enemy id="enemy6_30" type="org.paradigmas.model.BasicEnemyTank" x="610" y="130"/>
-            <enemy id="enemy12_4" type="org.paradigmas.model.BasicEnemyTank" x="90" y="250"/>
-            <enemy id="enemy13_31" type="org.paradigmas.model.BasicEnemyTank" x="630" y="270"/>
+            <enemy id="enemy5_8" type="org.paradigmas.model.EnemyTank$Basic" x="170" y="110"/>
+            <enemy id="enemy6_30" type="org.paradigmas.model.EnemyTank$Basic" x="610" y="130"/>
+            <enemy id="enemy12_4" type="org.paradigmas.model.EnemyTank$Basic" x="90" y="250"/>
+            <enemy id="enemy13_31" type="org.paradigmas.model.EnemyTank$Basic" x="630" y="270"/>
         </enemies>
         <staticObjects>
             <staticObject type="org.paradigmas.model.BrickTile" x="290" y="130"/>

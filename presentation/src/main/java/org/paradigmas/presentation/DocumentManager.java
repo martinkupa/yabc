@@ -3,6 +3,7 @@ package org.paradigmas.presentation;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.NotNullByDefault;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -13,6 +14,7 @@ import java.util.NoSuchElementException;
  * Allows for registering multiple documents and switching between them.
  * Registered documents will be notified when they come in and out of view.
  */
+@NotNullByDefault
 public class DocumentManager {
     private final Scene scene;
     private final Map<Class<? extends CustomFXMLDocument>, CustomFXMLDocument> documents;
@@ -25,10 +27,10 @@ public class DocumentManager {
      * @param initialDocument The document that will be displayed.
      *
      */
-    public DocumentManager(@NotNull Stage stage, @NotNull CustomFXMLDocument initialDocument) {
+    public DocumentManager(Stage stage, CustomFXMLDocument initialDocument) {
         documents = new HashMap<>();
-        registerDocument(initialDocument);
         this.scene = new Scene(initialDocument, 0, 0);
+        registerDocument(initialDocument);
         stage.setScene(scene);
     }
 
@@ -40,7 +42,11 @@ public class DocumentManager {
      * @param document The document to be registered.
      */
     public <T extends CustomFXMLDocument> void registerDocument(@NotNull T document) {
+        var previousDocument = documents.get(document.getClass());
+        var currentDocument = (CustomFXMLDocument) scene.getRoot();
         documents.put(document.getClass(), document);
+        if (previousDocument != null && currentDocument == previousDocument)
+            switchDocument(document.getClass());
     }
 
     /**
@@ -68,7 +74,7 @@ public class DocumentManager {
      *
      * @see DocumentManager#registerDocument(CustomFXMLDocument)
      */
-    public <T extends CustomFXMLDocument> void switchDocument(@NotNull Class<T> documentClass) {
+    public <T extends CustomFXMLDocument> void switchDocument(Class<T> documentClass) {
         CustomFXMLDocument newDocument = documents.get(documentClass);
 
         if (newDocument == null)
