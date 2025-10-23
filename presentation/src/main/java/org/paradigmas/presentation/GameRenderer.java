@@ -1,206 +1,254 @@
 package org.paradigmas.presentation;
 
+import javafx.scene.Group;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.WritableImage;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import org.jetbrains.annotations.CheckReturnValue;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
 import org.paradigmas.model.*;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-public class GameRenderer {
-    private static final Image nullSprite;
-    static {
+/**
+ * Handles the loading and rendering of game sprites to a JavaFX {@link Group}.
+ */
+@NotNullByDefault
+class GameRenderer {
+    /**
+     * Fallback sprite for fault tolerance
+     */
+    private static final Image nullSprite = constructNullSprite();
+    private final Map<String, Image> spriteCache;
+    private int frameCounter;
+
+    public GameRenderer() {
+        spriteCache = new HashMap<>();
+        frameCounter = 0;
+    }
+
+    /**
+     * Loads all assets ahead of time.
+     */
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    public void preloadAssets() {
+        loadImg("sprites/Player1Tank0_20x20.png");
+        loadImg("sprites/Player1Tank1_20x20.png");
+        loadImg("sprites/Player2Tank0_20x20.png");
+        loadImg("sprites/Player2Tank1_20x20.png");
+        loadImg("sprites/invulnerableRing20x20.png");
+        loadImg("sprites/EnemyTankFast0_20x20.png");
+        loadImg("sprites/EnemyTankFast1_20x20.png");
+        loadImg("sprites/EnemyTankRegular0_20x20.png");
+        loadImg("sprites/EnemyTankRegular1_20x20.png");
+        loadImg("sprites/EnemyTankPowerful0_20x20.png");
+        loadImg("sprites/EnemyTankPowerful1_20x20.png");
+        loadImg("sprites/EnemyTankHeavy0_20x20.png");
+        loadImg("sprites/EnemyTankHeavy1_20x20.png");
+        loadImg("sprites/PowerUp-Star20x20.png");
+        loadImg("sprites/PowerUp-Grenade20x20.png");
+        loadImg("sprites/PowerUp-Helmet20x20.png");
+        loadImg("sprites/TankDestroyed_20x20.png");
+        loadImg("sprites/Forest20x20.png");
+        loadImg("sprites/SteelBlock20x20.png");
+        loadImg("sprites/BrickBlock20x20.png");
+        loadImg("sprites/Water20x20.png");
+        loadImg("sprites/base20x20.png");
+        loadImg("sprites/Shot.png");
+    }
+
+    /**
+     * A helper method to programmatically generate a fallback sprite.
+     */
+    @Contract(pure = true)
+    private static Image constructNullSprite() {
         var img = new WritableImage(20, 20);
         var writer = img.getPixelWriter();
         for (int i = 0; i < img.getWidth(); i++)
             for (int j = 0; j < img.getHeight(); j++)
-                writer.setColor(i,j, Color.PURPLE);
-        nullSprite = img;
+                writer.setColor(i, j, Color.PURPLE);
+        return img;
     }
 
-    private int frameCount;
-
-    private final Map<Class<? extends Entity>, EntityRenderer> jumpTable;
-
-    public GameRenderer() {
-        jumpTable = new HashMap<>();
-        frameCount = 0;
-
-        initPlayerTankRenderer();
-        initEnemyTankRenderer();
-        initBulletRenderer();
-        initPowerupRenderer();
-        initTileRenderer();
+    /**
+     * Renders the state of the world to the group.
+     *
+     * @param group The group on which to render the world.
+     * @param world The world that will be rendered.
+     */
+    public void render(Group group, GameWorld world) {
+        for (Entity entity : world.getEntities())
+            entity.accept(constructRenderer(group, world));
+        frameCounter++;
     }
 
-    private void initPlayerTankRenderer() {
-        class PlayerSprites {
-            final Map<Integer, List<Image>> walkingSprites;
-            final Image invulnerableSprite = loadImg("sprites/invulnerableRing20x20.png");
-            PlayerSprites() {
-                Map<Integer, List<Image>> map = new HashMap<>();
-                    map.put(0, List.of(
-                            loadImg("sprites/Player1Tank0_20x20.png"),
-                            loadImg("sprites/Player1Tank1_20x20.png")));
-                    map.put(1, List.of(
-                            loadImg("sprites/Player2Tank0_20x20.png"),
-                            loadImg("sprites/Player2Tank1_20x20.png")));
-                walkingSprites = map;
-            }
-        }
-        final var sprites = new PlayerSprites();
-        jumpTable.put(PlayerTank.class, (document, world, e) -> {
-            PlayerTank player = (PlayerTank) e;
-            List<Image> imgs = sprites.walkingSprites.get(world.getPlayerId(player));
-            Image sprite = imgs == null ? loadImg("sprites/Player1Tank0_20x20.png") : imgs.get(frameCount % imgs.size());
-            ImageView view = constructView(sprite, player);
-            switch (player.getFacing()) {
-                case UP -> view.setRotate(0);
-                case DOWN -> view.setRotate(180);
-                case LEFT -> view.setRotate(-90);
-                case RIGHT -> view.setRotate(90);
-            }
-            document.getChildren().add(view);
-            if(player.hasEffect(PlayerEffect.INVINCIBILITY)){
-                var invulnerableView = constructView(sprites.invulnerableSprite, player);
-                invulnerableView.toFront();
-                document.getChildren().add(invulnerableView);
-            }
-        });
+    /**
+     * Loads the specified image file and caches it for future use.
+     *
+     * @param url The path to the image file.
+     * @return An Image instance of the specified file or a default sprite if the loading failed.
+     */
+    @CheckReturnValue
+    private Image loadImg(String url) {
+        var img = spriteCache.get(url);
+        if (img != null)
+            return img;
 
-    }
-
-    private void initEnemyTankRenderer() {
-        class EnemyTankSprites {
-            final Map<Class<? extends EnemyTank>, List<Image>> walkingSprites;
-
-            EnemyTankSprites() {
-                walkingSprites = Map.of(
-                        ArmoredEnemyTank.class, List.of(loadImg("sprites/EnemyTankHeavy0_20x20.png"), loadImg("sprites/EnemyTankHeavy1_20x20.png")),
-                        BasicEnemyTank.class, List.of(loadImg("sprites/EnemyTankRegular0_20x20.png"), loadImg("sprites/EnemyTankRegular1_20x20.png")),
-                        FastEnemyTank.class, List.of(loadImg("sprites/EnemyTankFast0_20x20.png"), loadImg("sprites/EnemyTankFast1_20x20.png")),
-                        PowerfulEnemyTank.class, List.of(loadImg("sprites/EnemyTankPowerful0_20x20.png"), loadImg("sprites/EnemyTankPowerful1_20x20.png"))
-                );
-            }
-        }
-        final var sprites = new EnemyTankSprites();
-        jumpTable.put(EnemyTank.class, (document, world, e) -> {
-            EnemyTank tank = (EnemyTank) e;
-            Image sprite = sprites.walkingSprites.get(tank.getClass()).get(frameCount % 2);
-            ImageView view = constructView(sprite, tank);
-            // rotar el tanque
-            switch (tank.getFacing()) {
-                case UP:
-                    view.setRotate(0);
-                    break;
-                case DOWN:
-                    view.setRotate(180);
-                    break;
-                case LEFT:
-                    view.setRotate(-90);
-                    break;
-                case RIGHT:
-                    view.setRotate(90);
-                    break;
-            }
-
-            document.getChildren().addFirst(view);
-        });
-    }
-
-    private void initBulletRenderer() {
-        class BulletSprites {
-            final Image sprite = loadImg("sprites/Shot.png");
-        }
-
-        final var sprites = new BulletSprites();
-        jumpTable.put(Bullet.class, (document, world, e) -> {
-            Bullet bullet = (Bullet) e;
-            ImageView iv = constructView(sprites.sprite, bullet);
-            iv.setFitWidth(6);
-            iv.setFitHeight(6);
-            document.getChildren().add(iv);
-        });
-    }
-
-    private void initPowerupRenderer() {
-        class PowerupSprites {
-            final Map<Class<? extends Powerup>, Image> powerupSprites;
-            PowerupSprites() {
-                powerupSprites = Map.of(
-                        PowerupHelmet.class, loadImg("sprites/PowerUp-Helmet20x20.png"),
-                        PowerupStar.class, loadImg("sprites/PowerUp-Star20x20.png"),
-                        PowerupGrenade.class, loadImg("sprites/PowerUp-Grenade20x20.png")
-                );
-            }
-        }
-        final PowerupSprites sprites = new PowerupSprites();
-        jumpTable.put(Powerup.class, (document, world, e) -> {
-            Powerup powerup = (Powerup) e;
-            var img =  sprites.powerupSprites.get(powerup.getClass());
-            document.getChildren().add(constructView(img, powerup));
-        });
-    }
-
-    private void initTileRenderer() {
-        class TileSprites {
-            final Map<Class<? extends Tile>, Image> tileSprites;
-            TileSprites() {
-                tileSprites = Map.of(
-                        WaterTile.class, loadImg("sprites/Water20x20.png"),
-                        SteelTile.class, loadImg("sprites/SteelBlock20x20.png"),
-                        ForestTile.class, loadImg("sprites/Forest20x20.png"),
-                        BrickTile.class, loadImg("sprites/BrickBlock20x20.png"),
-                        CoreTile.class, loadImg("sprites/base20x20.png"),
-                        DestroyedTank.class, loadImg("sprites/TankDestroyed_20x20.png")
-                );
-            }
-        }
-        final TileSprites sprites = new TileSprites();
-        jumpTable.put(Tile.class, (document, world, e) -> {
-            Tile tile = (Tile) e;
-            var img = sprites.tileSprites.get(tile.getClass());
-            var tileView = constructView(img, tile);
-            tileView.toFront();
-            document.getChildren().add(tileView);
-        });
-    }
-
-    public void render(GameDocument document, GameWorld world) {
-        for (Entity entity : world.getEntities()) {
-            Class<?> clazz = entity.getClass();
-            // NOTE: We're traveling up the inheritance chain calling registered renderers,
-            while (clazz != null && Entity.class.isAssignableFrom(clazz)) {
-                var renderer = jumpTable.get(clazz);
-                if (renderer != null)
-                    renderer.draw(document, world, entity);
-                clazz = clazz.getSuperclass();
-            }
-        }
-        frameCount++;
-    }
-
-    private interface EntityRenderer {
-        void draw(GameDocument document, GameWorld world, Entity entity);
-    }
-
-    private static Image loadImg(String url) {
         try {
-            return new Image(GameRenderer.class.getResourceAsStream(url));
+            img = new Image(GameRenderer.class.getResourceAsStream(url));
         } catch (NullPointerException e) {
-            System.out.println("Could not load image: " + url);
-            return nullSprite;
-        }
-    }
-
-    private static ImageView constructView(Image img, Entity entity) {
-        if (img == null)
             img = nullSprite;
-        ImageView view = new ImageView(img);
-        view.setLayoutX(entity.getPosition().x());
-        view.setLayoutY(entity.getPosition().y());
-        return view;
+        }
+        spriteCache.put(url, img);
+        return img;
     }
 
+    /**
+     * Constructs an EntityVisitor capable of rendering entities to the given node.
+     */
+    @CheckReturnValue
+    private EntityVisitor constructRenderer(Group node, GameWorld world) {
+        return new EntityVisitor() {
+            final StackPane spriteStack = new StackPane();
+            @Nullable List<Image> tankAnimation;
+
+            @Override
+            public void visit(Entity entity) {
+                // FIXME actually figure out why theres a 10px offset instead of this hack
+                var pos = entity.getPosition().add(10, 10);
+                spriteStack.setLayoutX(pos.x());
+                spriteStack.setLayoutY(pos.y());
+                node.getChildren().add(spriteStack);
+            }
+
+            @Override
+            public void visit(Tank tank) {
+                assert tankAnimation != null;
+                var sprite = tankAnimation.get((frameCounter / 4) % tankAnimation.size());
+                var view = new ImageView(sprite);
+                switch (tank.getFacing()) {
+                    case UP -> view.setRotate(0);
+                    case DOWN -> view.setRotate(180);
+                    case LEFT -> view.setRotate(-90);
+                    case RIGHT -> view.setRotate(90);
+                }
+                spriteStack.getChildren().add(view);
+                visit((Entity) tank);
+            }
+
+            @Override
+            public void visit(PlayerTank playerTank) {
+                var playerAnimations = List.of(
+                        List.of(
+                                loadImg("sprites/Player1Tank0_20x20.png"),
+                                loadImg("sprites/Player1Tank1_20x20.png")
+                        ),
+                        List.of(
+                                loadImg("sprites/Player2Tank0_20x20.png"),
+                                loadImg("sprites/Player2Tank1_20x20.png")
+                        )
+                );
+                tankAnimation = playerAnimations.get(world.getPlayerId(playerTank));
+                visit((Tank) playerTank);
+                if (playerTank.hasEffect(PlayerEffect.INVINCIBILITY))
+                    spriteStack.getChildren().add(new ImageView(loadImg("sprites/invulnerableRing20x20.png")));
+            }
+
+            @Override
+            public void visit(EnemyTank.Fast fastEnemyTank) {
+                tankAnimation = List.of(loadImg("sprites/EnemyTankFast0_20x20.png"), loadImg("sprites/EnemyTankFast1_20x20.png"));
+                visit((EnemyTank) fastEnemyTank);
+            }
+
+            @Override
+            public void visit(EnemyTank.Basic basicEnemyTank) {
+                tankAnimation = List.of(loadImg("sprites/EnemyTankRegular0_20x20.png"), loadImg("sprites/EnemyTankRegular1_20x20.png"));
+                visit((EnemyTank) basicEnemyTank);
+            }
+
+            @Override
+            public void visit(EnemyTank.Powerful powerfulEnemyTank) {
+                tankAnimation = List.of(loadImg("sprites/EnemyTankPowerful0_20x20.png"), loadImg("sprites/EnemyTankPowerful1_20x20.png"));
+                visit((EnemyTank) powerfulEnemyTank);
+            }
+
+            @Override
+            public void visit(EnemyTank.Armored armoredEnemyTank) {
+                tankAnimation = List.of(loadImg("sprites/EnemyTankHeavy0_20x20.png"), loadImg("sprites/EnemyTankHeavy1_20x20.png"));
+                visit((EnemyTank) armoredEnemyTank);
+            }
+
+            @Override
+            public void visit(PowerupStar powerupStar) {
+                spriteStack.getChildren().add(new ImageView(loadImg("sprites/PowerUp-Star20x20.png")));
+                visit((Powerup) powerupStar);
+            }
+
+            @Override
+            public void visit(PowerupGrenade powerupGrenade) {
+                spriteStack.getChildren().add(new ImageView(loadImg("sprites/PowerUp-Grenade20x20.png")));
+                visit((Powerup) powerupGrenade);
+            }
+
+            @Override
+            public void visit(PowerupHelmet powerupHelmet) {
+                spriteStack.getChildren().add(new ImageView(loadImg("sprites/PowerUp-Helmet20x20.png")));
+                visit((Powerup) powerupHelmet);
+            }
+
+            @Override
+            public void visit(DestroyedTank destroyedTank) {
+                spriteStack.getChildren().add(new ImageView(loadImg("sprites/TankDestroyed_20x20.png")));
+                visit((Tile) destroyedTank);
+            }
+
+            @Override
+            public void visit(Tile tile) {
+                visit((Entity) tile);
+            }
+
+            @Override
+            public void visit(ForestTile forestTile) {
+                spriteStack.getChildren().add(new ImageView(loadImg("sprites/Forest20x20.png")));
+                spriteStack.setViewOrder(-1);
+                visit((Tile) forestTile);
+            }
+
+            @Override
+            public void visit(SteelTile steelTile) {
+                spriteStack.getChildren().add(new ImageView(loadImg("sprites/SteelBlock20x20.png")));
+                visit((Tile) steelTile);
+            }
+
+            @Override
+            public void visit(BrickTile brickTile) {
+                spriteStack.getChildren().add(new ImageView(loadImg("sprites/BrickBlock20x20.png")));
+                visit((Tile) brickTile);
+            }
+
+            @Override
+            public void visit(WaterTile waterTile) {
+                spriteStack.getChildren().add(new ImageView(loadImg("sprites/Water20x20.png")));
+                visit((Tile) waterTile);
+            }
+
+            @Override
+            public void visit(CoreTile coreTile) {
+                spriteStack.getChildren().add(new ImageView(loadImg("sprites/base20x20.png")));
+                visit((Tile) coreTile);
+            }
+
+            @Override
+            public void visit(Bullet bullet) {
+                spriteStack.getChildren().add(new ImageView(loadImg("sprites/Shot.png")));
+                visit((Entity) bullet);
+            }
+        };
+    }
 }

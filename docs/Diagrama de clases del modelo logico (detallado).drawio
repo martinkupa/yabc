@@ -1,11 +1,11 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.7.17 Chrome/128.0.6613.36 Electron/32.0.1 Safari/537.36" version="24.7.17">
   <diagram name="Página-1" id="wKyFev6G9sjuU_mOWPTK">
-    <mxGraphModel dx="3760" dy="1743" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2105" dy="268" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="NuuwmghtCnkInCqYY1J6-2" value="" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="-780" y="115" width="2410" height="1905" as="geometry" />
+        <mxCell id="NuuwmghtCnkInCqYY1J6-2" value="" style="html=1;whiteSpace=wrap;" parent="1" vertex="1">
+          <mxGeometry x="-1040" y="110" width="2670" height="1840" as="geometry" />
         </mxCell>
         <mxCell id="E1LKrxoGI7f4-D_uklMQ-15" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=default;align=left;verticalAlign=bottom;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endSize=12;" parent="1" target="wHtclJ9hjfW5rJm264vd-13" edge="1">
           <mxGeometry relative="1" as="geometry">
@@ -14,6 +14,8 @@
             <Array as="points">
               <mxPoint x="-80" y="1003" />
               <mxPoint x="-80" y="750" />
+              <mxPoint x="630" y="750" />
+              <mxPoint x="630" y="710" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -38,25 +40,25 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="wHtclJ9hjfW5rJm264vd-1" value="Stage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="-706" y="879" width="380" height="540" as="geometry" />
+          <mxGeometry x="-706" y="859" width="380" height="450" as="geometry" />
         </mxCell>
-        <mxCell id="wHtclJ9hjfW5rJm264vd-2" value="&lt;div&gt;+ WIDTH : int&lt;/div&gt;&lt;div&gt;+ HEIGHT : int&lt;/div&gt;&lt;div&gt;- actors : List&amp;lt;Actor&amp;gt;&lt;/div&gt;&lt;div&gt;- collidables : List&amp;lt;Collidable&amp;gt;&lt;/div&gt;&lt;div&gt;- playerBullets : Map&amp;lt;PlayerTank, Bullet&amp;gt;&lt;/div&gt;&lt;div&gt;- enemies : List&amp;lt;EnemyTank&amp;gt;&lt;/div&gt;&lt;div&gt;- entities : List&amp;lt;Entity&amp;gt;&lt;/div&gt;&lt;div&gt;- players : List&amp;lt;PlayerTank&amp;gt;&lt;/div&gt;&lt;div&gt;- tiles : List&amp;lt;Tile&amp;gt;&lt;/div&gt;&lt;div&gt;- alivePlayers : int&lt;/div&gt;&lt;div&gt;- coreDestroyed : boolean&lt;/div&gt;&lt;div&gt;- rng : Random&amp;nbsp;&lt;/div&gt;&lt;div&gt;- spawnCooldown : double&lt;/div&gt;&lt;div&gt;- spawnsRemaining : int&lt;/div&gt;&lt;div&gt;- spawnTimeLeft : double&lt;/div&gt;&lt;div&gt;- spawnCountdown : double&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="wHtclJ9hjfW5rJm264vd-1" vertex="1">
-          <mxGeometry y="26" width="380" height="244" as="geometry" />
+        <mxCell id="wHtclJ9hjfW5rJm264vd-2" value="&lt;div&gt;+ WIDTH : int&lt;/div&gt;&lt;div&gt;+ HEIGHT : int&lt;/div&gt;&lt;div&gt;~actors : List&amp;lt;Actor&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~&lt;/span&gt;&amp;nbsp;collidables : List&amp;lt;Collidable&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~&lt;/span&gt;&amp;nbsp;playerBullets : Map&amp;lt;PlayerTank, Bullet&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~&lt;/span&gt;&amp;nbsp;enemies : List&amp;lt;EnemyTank&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~&lt;/span&gt;&amp;nbsp;entities : List&amp;lt;Entity&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~&lt;/span&gt;&amp;nbsp;players : List&amp;lt;PlayerTank&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~&lt;/span&gt;&amp;nbsp;tiles : List&amp;lt;Tile&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~&lt;/span&gt;&amp;nbsp;alivePlayers : int&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~&lt;/span&gt;&amp;nbsp;coreDestroyed : boolean&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~&lt;/span&gt;&amp;nbsp;rng : Random&amp;nbsp;&lt;/div&gt;&lt;div&gt;~powerup: Powerup&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~&lt;/span&gt;&amp;nbsp;spawnCooldown : double&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~&lt;/span&gt;&amp;nbsp;spawnsRemaining : int&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~&lt;/span&gt;&amp;nbsp;spawnTimeLeft : double&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~&lt;/span&gt;&amp;nbsp;spawnCountdown : double&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="wHtclJ9hjfW5rJm264vd-1" vertex="1">
+          <mxGeometry y="26" width="380" height="254" as="geometry" />
         </mxCell>
         <mxCell id="wHtclJ9hjfW5rJm264vd-3" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="wHtclJ9hjfW5rJm264vd-1" vertex="1">
-          <mxGeometry y="270" width="380" height="8" as="geometry" />
+          <mxGeometry y="280" width="380" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="wHtclJ9hjfW5rJm264vd-4" value="&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ Stage()&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~ add(T entity): void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ areAllPlayersDead(): boolean&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ clampBoxToBounds(CollisionBox): Position&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;~ findValidPosition(): Position&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ getActors: List&amp;lt;Actor&amp;gt;&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;~ getCollidables(): List&amp;lt;Collidable&amp;gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ getEnemies: List&amp;lt;EnemyTank&amp;gt;&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;~ getEntities(): List&amp;lt;Entitiy&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ getPlayers(): List&amp;lt;PlayerTank&amp;gt;&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~ hasBulletShotBy(PlayerTank) boolean:&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ isCleared(): boolean&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;~ isCoreDestroyed(): boolean&lt;/div&gt;&lt;div&gt;~ powerupPresent(): boolean&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;~ remove(Entity): void&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ spawning(double): EnemyTank&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- createRandomEnemy(Position): EnemyTank&lt;/span&gt;&lt;br&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="wHtclJ9hjfW5rJm264vd-1" vertex="1">
-          <mxGeometry y="278" width="380" height="262" as="geometry" />
+        <mxCell id="wHtclJ9hjfW5rJm264vd-4" value="&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ Stage()&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~ add(T entity): void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ areAllPlayersDead(): boolean&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ clampBoxToBounds(CollisionBox): Position&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;~ findValidPosition(): Position&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;~ hasBulletShotBy(PlayerTank) boolean:&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ isCleared(): boolean&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;~ isCoreDestroyed(): boolean&lt;/div&gt;&lt;div&gt;~ powerupPresent(): boolean&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ spawning(double): EnemyTank&lt;/span&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="wHtclJ9hjfW5rJm264vd-1" vertex="1">
+          <mxGeometry y="288" width="380" height="162" as="geometry" />
         </mxCell>
         <mxCell id="wHtclJ9hjfW5rJm264vd-13" value="&lt;span style=&quot;font-weight: normal;&quot;&gt;&amp;lt;&amp;lt;&lt;i&gt;abstract&lt;/i&gt;&amp;gt;&amp;gt;&lt;/span&gt;&lt;div&gt;Entity&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="684" y="690" width="160" height="74" as="geometry" />
+          <mxGeometry x="684" y="638" width="236" height="100" as="geometry" />
         </mxCell>
         <mxCell id="wHtclJ9hjfW5rJm264vd-14" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="wHtclJ9hjfW5rJm264vd-13" vertex="1">
-          <mxGeometry y="40" width="160" height="8" as="geometry" />
+          <mxGeometry y="40" width="236" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="wHtclJ9hjfW5rJm264vd-15" value="+getPosition(): Position" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="wHtclJ9hjfW5rJm264vd-13" vertex="1">
-          <mxGeometry y="48" width="160" height="26" as="geometry" />
+        <mxCell id="wHtclJ9hjfW5rJm264vd-15" value="+getPosition(): Position&lt;div&gt;+&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt; accept(EntityVisitor): void&lt;/div&gt;&lt;div&gt;+&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;accept(TraitVisitor): void&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="wHtclJ9hjfW5rJm264vd-13" vertex="1">
+          <mxGeometry y="48" width="236" height="52" as="geometry" />
         </mxCell>
         <mxCell id="mEv9cUPQmVh9dgdQW61x-28" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=default;align=left;verticalAlign=bottom;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=12;" parent="1" source="wHtclJ9hjfW5rJm264vd-21" target="wHtclJ9hjfW5rJm264vd-36" edge="1">
           <mxGeometry relative="1" as="geometry">
@@ -275,13 +277,21 @@
           <mxGeometry y="48" width="210" height="32" as="geometry" />
         </mxCell>
         <mxCell id="wHtclJ9hjfW5rJm264vd-84" value="&lt;span style=&quot;font-weight: 400;&quot;&gt;&amp;lt;&amp;lt;&lt;i&gt;interface&lt;/i&gt;&amp;gt;&amp;gt;&lt;/span&gt;&lt;br style=&quot;font-weight: 400;&quot;&gt;Collidable" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="30" y="1660" width="190" height="82" as="geometry" />
+          <mxGeometry x="10" y="1660" width="210" height="100" as="geometry" />
         </mxCell>
         <mxCell id="wHtclJ9hjfW5rJm264vd-85" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="wHtclJ9hjfW5rJm264vd-84" vertex="1">
-          <mxGeometry y="40" width="190" height="10" as="geometry" />
+          <mxGeometry y="40" width="210" height="10" as="geometry" />
         </mxCell>
-        <mxCell id="mEv9cUPQmVh9dgdQW61x-15" value="+getCollisionBox(): CollisionBox" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="wHtclJ9hjfW5rJm264vd-84" vertex="1">
-          <mxGeometry y="50" width="190" height="32" as="geometry" />
+        <mxCell id="O2Uex9IM66QekU0Q5nCH-6" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endSize=12;" edge="1" parent="wHtclJ9hjfW5rJm264vd-84" source="mEv9cUPQmVh9dgdQW61x-15" target="wHtclJ9hjfW5rJm264vd-84">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-20" y="80" />
+              <mxPoint x="-20" y="40" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mEv9cUPQmVh9dgdQW61x-15" value="+getCollisionBox(): CollisionBox&lt;div&gt;+collideWith(GameWorld, Collidable)&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="wHtclJ9hjfW5rJm264vd-84" vertex="1">
+          <mxGeometry y="50" width="210" height="50" as="geometry" />
         </mxCell>
         <mxCell id="mEv9cUPQmVh9dgdQW61x-47" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=default;align=left;verticalAlign=bottom;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=block;endFill=0;endSize=12;" parent="1" source="wHtclJ9hjfW5rJm264vd-94" target="wHtclJ9hjfW5rJm264vd-76" edge="1">
           <mxGeometry relative="1" as="geometry">
@@ -579,7 +589,7 @@
           <mxGeometry y="26" width="240" height="8" as="geometry" />
         </mxCell>
         <mxCell id="wHtclJ9hjfW5rJm264vd-442" value="org.paradigmas.model" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;whiteSpace=wrap;" parent="1" vertex="1">
-          <mxGeometry x="-780" y="100" width="250" height="60" as="geometry" />
+          <mxGeometry x="-1040" y="55" width="250" height="60" as="geometry" />
         </mxCell>
         <mxCell id="E1LKrxoGI7f4-D_uklMQ-4" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endSize=12;" parent="1" source="EmPqARUfHiIuQmu7ffoa-1" target="wHtclJ9hjfW5rJm264vd-21" edge="1">
           <mxGeometry relative="1" as="geometry">
@@ -635,17 +645,33 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="EmPqARUfHiIuQmu7ffoa-1" value="GameWorld" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="-706" y="240" width="380" height="550" as="geometry" />
+        <mxCell id="O2Uex9IM66QekU0Q5nCH-2" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endSize=12;" edge="1" parent="1" source="EmPqARUfHiIuQmu7ffoa-1" target="3iPx4sbpTMVg3s2UP7Vp-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-743" y="290" />
+              <mxPoint x="-743" y="350" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="EmPqARUfHiIuQmu7ffoa-2" value="&lt;div&gt;-&amp;nbsp;&lt;u&gt;NO_ACTIONS : SequencedSet&amp;lt;PlayerAction&amp;gt;&lt;/u&gt;&lt;/div&gt;&lt;div&gt;-&amp;nbsp;&lt;u&gt;STAGES : List&amp;lt;String&amp;gt;&lt;/u&gt;&lt;/div&gt;&lt;div&gt;-&amp;nbsp;&lt;u&gt;RNG : Random&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;- collisionHandlers : List&amp;lt;CollisionHandler&amp;lt;?, ?&amp;gt;&amp;gt;&lt;/div&gt;&lt;div&gt;- queuedActions : Map&amp;lt;PlayerTank, SequencedSet&amp;lt;PlayerAction&amp;gt;&amp;gt;&lt;/div&gt;&lt;div&gt;- eventListeners : List&amp;lt;Consumer&amp;lt;GameEvent&amp;gt;&amp;gt;&lt;/div&gt;&lt;div&gt;- toBePerformed : Queue&amp;lt;DeferredOperation&amp;lt;? extends Entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- currentStage : Stage&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;- stageIndex : int&lt;/div&gt;&lt;div&gt;- playerCount : int&lt;/div&gt;&lt;div&gt;- deferOperations : boolean&lt;/div&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="EmPqARUfHiIuQmu7ffoa-1" vertex="1">
+        <mxCell id="O2Uex9IM66QekU0Q5nCH-3" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endSize=12;" edge="1" parent="1" source="EmPqARUfHiIuQmu7ffoa-1" target="3iPx4sbpTMVg3s2UP7Vp-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-740" y="280" />
+              <mxPoint x="-740" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EmPqARUfHiIuQmu7ffoa-1" value="GameWorld" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-706" y="240" width="380" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="EmPqARUfHiIuQmu7ffoa-2" value="&lt;div&gt;-&amp;nbsp;&lt;u&gt;NO_ACTIONS : SequencedSet&amp;lt;PlayerAction&amp;gt;&lt;/u&gt;&lt;/div&gt;&lt;div&gt;-&amp;nbsp;&lt;u&gt;STAGES : List&amp;lt;String&amp;gt;&lt;/u&gt;&lt;/div&gt;&lt;div&gt;-&amp;nbsp;&lt;u&gt;RNG : Random&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;- collisionHandlers : List&amp;lt;CollisionHandler&amp;lt;?, ?&amp;gt;&amp;gt;&lt;/div&gt;&lt;div&gt;- queuedActions : Map&amp;lt;PlayerTank, SequencedSet&amp;lt;PlayerAction&amp;gt;&amp;gt;&lt;/div&gt;&lt;div&gt;- eventListeners : List&amp;lt;Consumer&amp;lt;GameEvent&amp;gt;&amp;gt;&lt;/div&gt;&lt;div&gt;- toBePerformed : Queue&amp;lt;DeferredOperation&amp;lt;? extends Entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- currentStage : Stage&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;- stageIndex : int&lt;/div&gt;&lt;div&gt;- maxPlayers : int&lt;/div&gt;&lt;div&gt;- deferOperations : boolean&lt;/div&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="EmPqARUfHiIuQmu7ffoa-1" vertex="1">
           <mxGeometry y="26" width="380" height="164" as="geometry" />
         </mxCell>
         <mxCell id="EmPqARUfHiIuQmu7ffoa-3" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="EmPqARUfHiIuQmu7ffoa-1" vertex="1">
           <mxGeometry y="190" width="380" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="EmPqARUfHiIuQmu7ffoa-4" value="&lt;div&gt;+ GameWorld(int)&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;+ addGameEventListener(Consumer&amp;lt;GameEvent&amp;gt;)&amp;gt; void&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;+ advance(double): void&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ getEntities(): List&amp;lt;Entity&amp;gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ getHeight(): int&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ getPlayerById(int): PlayerTank&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ getPlayerId(PlayerTank): int&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ getWidth(): int&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ isGameLost(): boolean&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ isGameWon(): boolean&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ submitPlayerAction(PlayerTank, PlayerAction): void&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ clampBoxToBounds(CollisionBox): Position&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ fire(GameEvent): void&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;~ getEnemies(): List&amp;lt;EnemyTank&amp;gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ getPlayerActions(PlayerTank): SequencedSet&amp;lt;PlayerAction&amp;gt;&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ registerEntity(Entity): Entity&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;~ registerEntityWhenPossible(Entity): DeferredOperation&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- loadStage(int): void&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;- nextStage(): void&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- performDeferred(void): void&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;- removeEntity(Entity): Entity&lt;/div&gt;&lt;/div&gt;&lt;div&gt;- removeEntityWhenPossible(Entity): DeferredOperation&lt;/div&gt;&lt;/div&gt;&lt;div&gt;- spawnPowerup(void): void&lt;span style=&quot;background-color: initial;&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- validateConstraints(Entity): void&lt;/span&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="EmPqARUfHiIuQmu7ffoa-1" vertex="1">
-          <mxGeometry y="198" width="380" height="352" as="geometry" />
+        <mxCell id="EmPqARUfHiIuQmu7ffoa-4" value="&lt;div&gt;+ GameWorld(int)&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;+ addGameEventListener(Consumer&amp;lt;GameEvent&amp;gt;)&amp;gt; void&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;+ advance(double): void&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ getEntities(): List&amp;lt;Entity&amp;gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ getHeight(): int&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ getPlayerById(int): PlayerTank&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ getPlayerId(PlayerTank): int&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ getWidth(): int&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ isGameLost(): boolean&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ isGameWon(): boolean&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+ submitPlayerAction(PlayerTank, PlayerAction): void&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ clampBoxToBounds(CollisionBox): Position&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ fire(GameEvent): void&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;~ getEnemies(): List&amp;lt;EnemyTank&amp;gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ getPlayerActions(PlayerTank): SequencedSet&amp;lt;PlayerAction&amp;gt;&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;~ registerEntity(Entity): Entity&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;~ registerEntityWhenPossible(Entity): DeferredOperation&lt;/div&gt;&lt;div&gt;~ isBoxBounds(CollisionBox): boolean&lt;/div&gt;&lt;div&gt;~ getEnemies(): List&amp;lt;EnemyTank)&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- loadStage(int): void&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;- nextStage(): void&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- performDeferred(void): void&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;- removeEntity(Entity): Entity&lt;/div&gt;&lt;/div&gt;&lt;div&gt;- removeEntityWhenPossible(Entity): DeferredOperation&lt;/div&gt;&lt;/div&gt;&lt;div&gt;- spawnPowerup(void): void&lt;span style=&quot;background-color: initial;&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- validateConstraints(Entity): void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;-attemptToSpawnEnemy(double): void&lt;/span&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="EmPqARUfHiIuQmu7ffoa-1" vertex="1">
+          <mxGeometry y="198" width="380" height="402" as="geometry" />
         </mxCell>
         <mxCell id="mEv9cUPQmVh9dgdQW61x-25" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endSize=12;" parent="1" source="wHtclJ9hjfW5rJm264vd-95" target="wHtclJ9hjfW5rJm264vd-21" edge="1">
           <mxGeometry relative="1" as="geometry">
@@ -706,21 +732,24 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="E1LKrxoGI7f4-D_uklMQ-9" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endSize=12;" parent="1" source="EmPqARUfHiIuQmu7ffoa-1" target="wHtclJ9hjfW5rJm264vd-13" edge="1">
+        <mxCell id="E1LKrxoGI7f4-D_uklMQ-9" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endSize=12;" parent="1" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="-230" y="590" />
-              <mxPoint x="-230" y="727" />
+              <mxPoint x="-326" y="560" />
+              <mxPoint x="-230" y="560" />
+              <mxPoint x="-230" y="687" />
             </Array>
+            <mxPoint x="-326" y="550.000303030303" as="sourcePoint" />
+            <mxPoint x="683.9999999999995" y="686.97" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="E1LKrxoGI7f4-D_uklMQ-13" value="1" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=1;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=0;strokeColor=default;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="1" edge="1">
+        <mxCell id="E1LKrxoGI7f4-D_uklMQ-13" value="1" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=1;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=0;strokeColor=default;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="1" edge="1" target="wHtclJ9hjfW5rJm264vd-84">
           <mxGeometry x="-0.9708" y="-9" relative="1" as="geometry">
             <mxPoint x="-326" y="961.04" as="sourcePoint" />
             <mxPoint x="30" y="1702" as="targetPoint" />
             <Array as="points">
               <mxPoint x="-100" y="961" />
-              <mxPoint x="-100" y="1702" />
+              <mxPoint x="-100" y="1680" />
             </Array>
             <mxPoint as="offset" />
           </mxGeometry>
@@ -749,16 +778,16 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="z-WifEtq8mrIOci3818i-5" value="&lt;div&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;&amp;lt;&amp;lt;&lt;i&gt;enumeration&lt;/i&gt;&amp;gt;&amp;gt;&lt;/span&gt;&lt;/div&gt;GameEvent" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="330" y="520" width="130" height="154" as="geometry" />
+          <mxGeometry x="330" y="520" width="130" height="140" as="geometry" />
         </mxCell>
         <mxCell id="z-WifEtq8mrIOci3818i-6" value="SHOOT&lt;div&gt;TANK_DESTROYED&lt;/div&gt;&lt;div&gt;BASE_DESTROYED&lt;/div&gt;&lt;div&gt;ARMOR_HIT&lt;/div&gt;&lt;div&gt;STEEL_HIT&lt;/div&gt;&lt;div&gt;BRICK_DESTROYED&lt;br&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="z-WifEtq8mrIOci3818i-5" vertex="1">
-          <mxGeometry y="40" width="130" height="114" as="geometry" />
+          <mxGeometry y="40" width="130" height="100" as="geometry" />
         </mxCell>
         <mxCell id="z-WifEtq8mrIOci3818i-23" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endSize=12;" parent="1" source="z-WifEtq8mrIOci3818i-19" target="wHtclJ9hjfW5rJm264vd-13" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="650" y="440" />
-              <mxPoint x="650" y="710" />
+              <mxPoint x="650" y="670" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -795,6 +824,24 @@
               <mxPoint x="-736" y="900" />
             </Array>
           </mxGeometry>
+        </mxCell>
+        <mxCell id="3iPx4sbpTMVg3s2UP7Vp-1" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;div&gt;EntityVisitor&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=60;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-1015" y="328" width="225" height="410" as="geometry" />
+        </mxCell>
+        <mxCell id="3iPx4sbpTMVg3s2UP7Vp-2" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="3iPx4sbpTMVg3s2UP7Vp-1" vertex="1">
+          <mxGeometry y="60" width="225" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="3iPx4sbpTMVg3s2UP7Vp-3" value="+ visit(Entity):void&lt;div&gt;+ visit(Bullet):void&lt;/div&gt;&lt;div&gt;+ visit(Tank):void&lt;/div&gt;&lt;div&gt;+ visit(Powerup):void&lt;/div&gt;&lt;div&gt;+ visit(Tile):void&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+ visit(PlayerTank):void&lt;/div&gt;&lt;div&gt;+ visit(EnemyTank):void&lt;/div&gt;&lt;div&gt;&lt;div&gt;+ visit(EnemyTank.Fast):void&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;+ visit(EnemyTank.Powerful):void&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;+ visit(EnemyTank.Basic):void&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;+ visit(EnemyTank.Armored):void&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+ visit(CoreTile):void&lt;/div&gt;&lt;div&gt;+ visit(WaterTIle):void&lt;/div&gt;&lt;div&gt;+ visit(ForestTile):void&lt;/div&gt;&lt;div&gt;+ visit(SteelTile):void&lt;/div&gt;&lt;div&gt;+ visit(BrickTile):void&lt;/div&gt;&lt;div&gt;+ visit(Destroyed):void&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+ visitPowerupGrenade):void&lt;/div&gt;&lt;div&gt;+ visit(PowerupHelmet):void&lt;/div&gt;&lt;div&gt;+ visit(PowerupStar):void&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="3iPx4sbpTMVg3s2UP7Vp-1" vertex="1">
+          <mxGeometry y="68" width="225" height="342" as="geometry" />
+        </mxCell>
+        <mxCell id="3iPx4sbpTMVg3s2UP7Vp-6" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;div&gt;TraitVisitor&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-982.5" y="140" width="160" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="3iPx4sbpTMVg3s2UP7Vp-8" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="3iPx4sbpTMVg3s2UP7Vp-6" vertex="1">
+          <mxGeometry y="50" width="160" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="3iPx4sbpTMVg3s2UP7Vp-9" value="+ visit(Collidable):void&lt;div&gt;+ visit(Actor): void&lt;/div&gt;&lt;div&gt;+ visit(Ephemeral):void&lt;/div&gt;&lt;div&gt;+ visit(Killable):void&lt;/div&gt;&lt;div&gt;+ visit(Consumable):void&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="3iPx4sbpTMVg3s2UP7Vp-6" vertex="1">
+          <mxGeometry y="58" width="160" height="82" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

@@ -1,10 +1,16 @@
 package org.paradigmas.model;
 
+import org.jetbrains.annotations.NotNullByDefault;
+
+/**
+ * Base class for all terrain tiles in the game world.
+ */
+@NotNullByDefault
 public abstract class Tile extends Entity implements Collidable {
 
     private final CollisionBox hitbox;
 
-    Tile(Position initialPosition, int width, int height) {
+    Tile(Vector2 initialPosition, int width, int height) {
         this.hitbox = new CollisionBox(initialPosition, width, height);
     }
 
@@ -14,8 +20,17 @@ public abstract class Tile extends Entity implements Collidable {
     }
 
     @Override
-    public Position getPosition() {
+    public Vector2 getPosition() {
         return getCollisionBox().position;
     }
 
+    @Override
+    public void accept(EntityVisitor visitor) {
+        visitor.visit(this);
+    }
+
+    @Override
+    public void accept(TraitVisitor visitor) {
+        visitor.visit(this);
+    }
 }

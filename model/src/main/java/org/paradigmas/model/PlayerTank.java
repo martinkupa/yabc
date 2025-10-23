@@ -1,16 +1,25 @@
 package org.paradigmas.model;
 
+import org.jetbrains.annotations.NotNullByDefault;
+
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Represents the player's controllable tank.
+ * <p>
+ * Handles player input, active effects, and bullet firing logic.
+ */
+@NotNullByDefault
 public class PlayerTank extends Tank implements Actor {
     private final Map<PlayerEffect, Double> activeEffects;
     private final Act act;
 
-    public PlayerTank(Position position) {
-        super(position, 20, 20,250);
+    public PlayerTank(Vector2 position) {
+        super(position, 20, 20, 250);
         this.activeEffects = new HashMap<>();
-        this.killable = new Killable.Component(3) {
+        this.act = createAct();
+        this.killable = new Component(3) {
             @Override
             public boolean takeDamage(int damage) {
                 if (PlayerTank.this.hasEffect(PlayerEffect.INVINCIBILITY))
@@ -18,72 +27,59 @@ public class PlayerTank extends Tank implements Actor {
                 return super.takeDamage(damage);
             }
         };
+    }
 
-        this.act = new Act() {
+    private Act createAct() {
+        return new Act() {
             @Override
             void play(GameWorld world, double deltaTime) {
-                double dt = deltaTime;
-                activeEffects.replaceAll((e, duration) -> duration - dt);
+                activeEffects.replaceAll((e, duration) -> duration - deltaTime);
                 activeEffects.entrySet().removeIf(duration -> duration.getValue() <= 0);
-                var actions = world.getPlayerActions(PlayerTank.this);
-                if (PlayerTank.this.hasEffect(PlayerEffect.STUNNED))
+                if (hasEffect(PlayerEffect.STUNNED))
                     return;
-                if (actions.contains(PlayerAction.SHOOT)) {
-                    Bullet bullet;
-                    if(PlayerTank.this.hasEffect(PlayerEffect.OVERKILL)){
-                         bullet = new Bullet(PlayerTank.this, PlayerTank.this.getFacing(), 10000);
-                    }
-                    else{
-                         bullet = new Bullet(PlayerTank.this, PlayerTank.this.getFacing(), 1);
-                    }
-                    world.registerEntityWhenPossible(bullet)
-                            .onSuccess(_ -> {
-                                System.out.println("Ne bullet");
-                                world.fire(GameEvent.SHOOT);
-                            })
-                            .onFailure(e -> System.out.println("No se puede disparar ahora: " + e.getCause()));
-                    //ESTO NO ES
-                    //actions.add(PlayerAction.GO_UP);
-                }
-                /* bug con el stun
-                 if(!PlayerTank.this.hasEffect(PlayerEffect.STUNNED)){
-                    if(actions.contains(PlayerAction.GO_UP)){
-                        PlayerTank.this.setFacing(Direction.UP);
-                        PlayerTank.this.moveTank(new Position(0,-1),world);
-                    } else if (actions.contains(PlayerAction.GO_DOWN)) {
-                        PlayerTank.this.setFacing(Direction.DOWN);
-                        PlayerTank.this.moveTank(new Position(0,1),world);
-                    }
-                    else if (actions.contains(PlayerAction.GO_RIGHT)){
-                        PlayerTank.this.setFacing(Direction.RIGHT);
-                        PlayerTank.this.moveTank(new Position(1,0),world);
-                    }
-                    else if (actions.contains(PlayerAction.GO_LEFT)){
-                        PlayerTank.this.setFacing(Direction.LEFT);
-                        PlayerTank.this.moveTank(new Position(-1,0),world);
-                    }
-                }
-                */
 
-                if(actions.contains(PlayerAction.GO_UP)){
-                    PlayerTank.this.setFacing(Facing.UP);
-                } else if (actions.contains(PlayerAction.GO_DOWN)) {
-                    PlayerTank.this.setFacing(Facing.DOWN);
-                }
-                else if (actions.contains(PlayerAction.GO_RIGHT)){
-                    PlayerTank.this.setFacing(Facing.RIGHT);
-                }
-                else if (actions.contains(PlayerAction.GO_LEFT)){
-                    PlayerTank.this.setFacing(Facing.LEFT);
-                }
+                var actions = world.getPlayerActions(PlayerTank.this);
+                for (var action : actions)
+                    switch (action) {
+                        case GO_UP -> setFacing(Facing.UP);
+                        case GO_DOWN -> setFacing(Facing.DOWN);
+                        case GO_LEFT -> setFacing(Facing.LEFT);
+                        case GO_RIGHT -> setFacing(Facing.RIGHT);
+                        case SHOOT -> {
+                            var damage = hasEffect(PlayerEffect.OVERKILL) ? Integer.MAX_VALUE : 1;
+                            world.registerEntityWhenPossible(createBullet(damage))
+                                    .onSuccess(_ -> world.fire(GameEvent.SHOOT)).ignoreFailure();
+                        }
+                    }
 
-                moveTank(deltaTime);
+                getCollisionBox().position = getPosition().add(getFacing().direction.scale(speed * deltaTime));
                 getCollisionBox().position = world.clampBoxToBounds(getCollisionBox());
             }
         };
-
     }
 
+    private Bullet createBullet(int damage) {
+        return new Bullet(this, getFacing(), damage) {
+            @Override
+            public void collideWith(GameWorld world, PlayerTank playerTank) {
+                if (playerTank == PlayerTank.this)
+                    return;
+                playerTank.applyEffect(PlayerEffect.STUNNED);
+                this.getEphemeral().notifyDeath();
+                collideWith(world, (Collidable) playerTank);
+            }
+        };
+    }
+
+    @Override
+    public void collideWith(GameWorld world, Collidable collidable) {
+        collidable.collideWith(world, this);
+    }
+
+    @Override
+    public void collideWith(GameWorld world, Powerup up) {
+        up.getConsumption().consumedBy(this);
+    }
 
     @Override
     public Act getAct() {
@@ -103,4 +99,15 @@ public class PlayerTank extends Tank implements Actor {
         return killable;
     }
 
+    @Override
+    public void accept(EntityVisitor visitor) {
+        visitor.visit(this);
+    }
+
+    @Override
+    public void accept(TraitVisitor visitor) {
+        visitor.visit((Actor) this);
+        visitor.visit((Collidable) this);
+        visitor.visit((Ephemeral) this);
+    }
 }

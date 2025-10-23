@@ -6,7 +6,7 @@
             <player id="player2" type="org.paradigmas.model.PlayerTank" x="700" y="100"/>
         </players>
         <enemies>
-            <enemy id="1" type="org.paradigmas.model.FastEnemyTank" x="160" y="0"/>
+            <enemy id="1" type="org.paradigmas.model.EnemyTank.FastEnemyTank" x="160" y="0"/>
 
         </enemies>
         <staticObjects>

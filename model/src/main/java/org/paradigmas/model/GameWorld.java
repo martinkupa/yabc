@@ -1,11 +1,35 @@
 package org.paradigmas.model;
 
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
+
 import java.util.*;
 import java.util.function.Consumer;
 
 import static org.paradigmas.model.ConstraintViolationException.Constraint.*;
 
+
+/**
+ * Central game state manager.
+ *
+ * <p>{@code GameWorld} is responsible for loading stages (levels), advancing the simulation,
+ * handling collisions between entities, forwarding player actions and firing
+ * {@link GameEvent}s to listeners. It encapsulates the main game loop operations and
+ * enforces several constraints (via {@link ConstraintViolationException}).</p>
+ *
+ */
+@NotNullByDefault
 public class GameWorld {
+    /*
+      Most mutation of game entities is performed through registerEntity
+      and removeEntity, and some operations may be deferred while the
+      world is being advanced to avoid concurrent modification.
+     */
+
+    /**
+     * Fallback empty set
+     */
     private static final SequencedSet<PlayerAction> NO_ACTIONS = Collections.unmodifiableSequencedSet(new LinkedHashSet<>());
     private static final List<String> STAGES = List.of(
             "Lake.xml",
@@ -15,133 +39,51 @@ public class GameWorld {
 
     private static final Random RNG = new Random();
 
-    private final List<CollisionHandler<?, ?>> collisionHandlers;
-
-    /** The {@code SequenceSet<PlayerAction>} iterates in insertion order. */
-    private final Map<PlayerTank, SequencedSet<PlayerAction>> queuedActions;
+    /**
+     * The {@code SequenceSet<PlayerAction>} iterates in insertion order.
+     */
+    private final Map<PlayerTank, @Nullable SequencedSet<PlayerAction>> queuedActions;
     private final List<Consumer<GameEvent>> eventListeners;
     private final Queue<DeferredOperation<? extends Entity>> toBePerformed;
+    private final int maxPlayers;
+
 
     private Stage currentStage;
     private int stageIndex;
-    private final int playerCount;
     private boolean deferOperations;
 
-    public GameWorld(int playerCount) throws LevelParsingException {
+    /**
+     * Construct a new game.
+     *
+     * @param maxPlayers the maximum amount of players allowed on the world at once
+     * @throws LevelParsingException if an error occurs during level creation
+     */
+    public GameWorld(int maxPlayers) throws LevelParsingException {
+        this.maxPlayers = maxPlayers;
         this.stageIndex = 0;
-        this.playerCount = playerCount;
         this.deferOperations = false;
         eventListeners = new ArrayList<>();
         toBePerformed = new ArrayDeque<>();
         queuedActions = new HashMap<>();
-        collisionHandlers = List.of(
-                new CollisionHandler<>(Bullet.class, Bullet.class){
-                    @Override
-                    protected void onCollision(Bullet bullet1, Bullet bullet2) {
-                        bullet1.getEphemeral().notifyDeath();
-                        bullet2.getEphemeral().notifyDeath();
-                    }
-                },
-
-                new CollisionHandler<>(Tank.class, Bullet.class){
-                    @Override
-                    protected void onCollision(Tank tank, Bullet bullet) {
-                        if (bullet.shooter != tank)
-                            bullet.getEphemeral().notifyDeath();
-                    }
-                },
-
-                new CollisionHandler<>(PlayerTank.class, Bullet.class) {
-                    @Override
-                    protected void onCollision(PlayerTank player, Bullet bullet) {
-                        if (bullet.shooter instanceof PlayerTank && bullet.shooter != player)
-                            player.applyEffect(PlayerEffect.STUNNED);
-                        else if (bullet.shooter instanceof EnemyTank)
-                            player.getKillable().takeDamage(bullet.damage);
-                    }
-                },
-
-                new CollisionHandler<>(EnemyTank.class, Bullet.class) {
-                    @Override
-                    protected void onCollision(EnemyTank enemy, Bullet bullet) {
-                        if (bullet.shooter instanceof PlayerTank)
-                            enemy.getKillable().takeDamage(bullet.damage);
-                    }
-                },
-
-                new CollisionHandler<>(Tile.class, Bullet.class) {
-                    @Override
-                    protected void onCollision(Tile tile, Bullet bullet) {
-                        if (tile instanceof WaterTile || tile instanceof ForestTile)
-                            return;
-
-                        if (tile instanceof Killable killableTile) {
-                            boolean died = killableTile.getKillable().takeDamage(bullet.damage);
-                            if (died) {
-                                if (tile instanceof BrickTile) {
-                                    GameWorld.this.fire(GameEvent.BRICK_DESTROYED);
-                                } else if (tile instanceof CoreTile) {
-                                    GameWorld.this.fire(GameEvent.BASE_DESTROYED);
-                                }
-                            }
-                        } else {
-                            if (tile instanceof SteelTile) {
-                                GameWorld.this.fire(GameEvent.STEEL_HIT);
-                            }
-                        }
-                        bullet.getEphemeral().notifyDeath();
-                    }
-                },
-
-                new CollisionHandler<>(PlayerTank.class, Powerup.class) {
-                    @Override
-                    protected void onCollision(PlayerTank player, Powerup powerup) {
-                        powerup.getConsumption().consumedBy(player);
-                    }
-                },
-
-
-                new CollisionHandler<>(Tank.class, Tank.class) {
-                    @Override
-                    protected void onCollision(Tank tank1, Tank tank2) {
-                        var direction = Tank.findDisplacementDirection(tank1, tank2);
-                        var displacements = CollisionBox.computeDisplacements(tank1.getCollisionBox(), tank2.getCollisionBox(), direction);
-                        tank1.getCollisionBox().position = tank1.getPosition().add(displacements[0]);
-                        tank2.getCollisionBox().position = tank2.getPosition().add(displacements[1]);
-                    }
-                },
-
-                new CollisionHandler<>(Tank.class, Tile.class) {
-                    @Override
-                    protected void onCollision(Tank tank, Tile tile) {
-                        if (tile instanceof ForestTile)
-                            return;
-
-                        tank.getCollisionBox().displaceIfOverlapping(tile.getCollisionBox());
-                    }
-                }
-        );
         loadStage(stageIndex);
     }
 
     private void loadStage(int stageIndex) throws LevelParsingException {
         var stageEntities = LevelParser.parseLevel(STAGES.get(stageIndex));
         this.currentStage = new Stage();
-        int players = 0;
-        for (var entity : stageEntities) {
-            if (entity instanceof PlayerTank) {
-                if (players >= playerCount)
+        for (var entity : stageEntities)
+            try {
+                this.registerEntity(entity);
+            } catch (ConstraintViolationException e) {
+                if (e.cause == TOO_MANY_PLAYERS)
                     continue;
-                players++;
+                throw new LevelParsingException(e);
             }
-            this.registerEntity(entity);
-        }
     }
 
     void fire(GameEvent gameEvent) {
-        for (var listener : eventListeners) {
+        for (var listener : eventListeners)
             listener.accept(gameEvent);
-        }
     }
 
     <T extends Entity> DeferredOperation<T> registerEntityWhenPossible(T entity) {
@@ -156,28 +98,107 @@ public class GameWorld {
         return operation;
     }
 
-    // TODO make idempotent
     <T extends Entity> void registerEntity(T entity) throws ConstraintViolationException {
         if (this.deferOperations)
             throw new ConstraintViolationException(ENTITIES_MODIFIED_ON_ADVANCED);
 
-        validateConstraints(entity);
+        entity.accept(new EntityVisitor() {
+            @Override
+            public void visit(PlayerTank playerTank) {
+                if (currentStage.players.size() == maxPlayers)
+                    throw new ConstraintViolationException(TOO_MANY_PLAYERS);
+                visit((Tank) playerTank);
+                queuedActions.put(playerTank, new LinkedHashSet<>());
+                currentStage.players.add(playerTank);
+                currentStage.playerBullets.put(playerTank, null);
+                currentStage.alivePlayers++;
+            }
 
-        if (entity instanceof Ephemeral e)
-            e.getEphemeral().onDeath(() -> removeEntityWhenPossible(entity));
+            @Override
+            public void visit(Tank tank) {
+                tank.getKillable().onDeath(() -> {
+                    registerEntityWhenPossible(new DestroyedTank(tank.getPosition()));
+                });
+            }
 
-        if (entity instanceof EnemyTank e) {
-            e.getKillable().onDeath(() -> {
-                registerEntityWhenPossible(new DestroyedTank(e.getPosition()));
-                this.fire(GameEvent.TANK_DESTROYED);
-                spawnPowerup();
-            });
-        }
+            @Override
+            public void visit(EnemyTank enemyTank) {
+                visit((Tank) enemyTank);
+                enemyTank.getKillable().onDeath(() -> {
+                    fire(GameEvent.TANK_DESTROYED);
+                    spawnPowerup();
+                });
+                currentStage.enemies.add(enemyTank);
+            }
 
-        if (entity instanceof PlayerTank player)
-            queuedActions.put(player, new LinkedHashSet<>());
+            @Override
+            public void visit(Tile tile) {
+                currentStage.tiles.add(tile);
+            }
 
-        currentStage.add(entity);
+            @Override
+            public void visit(Powerup up) {
+                if (currentStage.isPowerupPresent())
+                    throw new ConstraintViolationException(MULTIPLE_POWERUPS);
+                currentStage.powerup = up;
+            }
+
+            @Override
+            public void visit(Bullet bullet) {
+                bullet.shooter.accept(new EntityVisitor() {
+                    @Override
+                    public void visit(PlayerTank playerTank) {
+                        if (currentStage.hasBulletShotBy(playerTank))
+                            throw new ConstraintViolationException(PLAYER_SHOT_TWICE);
+                        currentStage.playerBullets.put(playerTank, bullet);
+                    }
+                });
+            }
+
+            @Override
+            public void visit(BrickTile brickTile) {
+                visit((Tile) brickTile);
+                brickTile.getKillable().onDeath(() -> {
+                    fire(GameEvent.BRICK_DESTROYED);
+                });
+            }
+
+            @Override
+            public void visit(CoreTile coreTile) {
+                visit((Tile) coreTile);
+                coreTile.getEphemeral().onDeath(() -> {
+                    currentStage.coreDestroyed = true;
+                    fire(GameEvent.BASE_DESTROYED);
+                });
+            }
+        });
+
+        entity.accept(new TraitVisitor() {
+            @Override
+            public void visit(Collidable collidable) {
+                currentStage.collidables.add(collidable);
+            }
+
+            @Override
+            public void visit(Actor actor) {
+                currentStage.actors.add(actor);
+            }
+
+            @Override
+            public void visit(Ephemeral ephemeral) {
+                ephemeral.getEphemeral().onDeath(() -> removeEntityWhenPossible(entity));
+            }
+        });
+
+        currentStage.entities.add(entity);
+    }
+
+    @Contract(pure = true)
+    boolean isBoxInBounds(final CollisionBox box) {
+        return (box.position.x() >= 0 &&
+                box.position.y() >= 0 &&
+                box.position.x() <= getWidth() - box.width &&
+                box.position.y() <= getHeight() - box.height);
     }
 
     private <T extends Entity> DeferredOperation<T> removeEntityWhenPossible(T entity) {
@@ -196,51 +217,83 @@ public class GameWorld {
         if (this.deferOperations)
             throw new ConstraintViolationException(ENTITIES_MODIFIED_ON_ADVANCED);
 
-        if (entity instanceof PlayerTank player) {
-            queuedActions.put(player, null);
-            registerEntityWhenPossible(new DestroyedTank(entity.getPosition()));
-            this.fire(GameEvent.TANK_DESTROYED);
-        }
-
-        currentStage.remove(entity);
-    }
-
-    private void validateConstraints(Entity entity) throws ConstraintViolationException {
-        if (entity instanceof Bullet bullet) {
-            if (bullet.shooter instanceof PlayerTank shooter) {
-                if (currentStage.hasBulletShotBy(shooter))
-                    throw new ConstraintViolationException(PLAYER_SHOT_TWICE);
+        entity.accept(new EntityVisitor() {
+            @Override
+            public void visit(PlayerTank playerTank) {
+                queuedActions.put(playerTank, null);
+                currentStage.alivePlayers--;
             }
-        }
+
+            @Override
+            public void visit(EnemyTank enemyTank) {
+                currentStage.enemies.remove(enemyTank);
+            }
+
+            @Override
+            public void visit(Tile tile) {
+                currentStage.tiles.remove(tile);
+            }
+
+            @Override
+            public void visit(Powerup up) {
+                currentStage.powerup = null;
+            }
+
+            @Override
+            public void visit(Bullet bullet) {
+                bullet.shooter.accept(new EntityVisitor() {
+                    @Override
+                    public void visit(PlayerTank playerTank) {
+                        currentStage.playerBullets.put(playerTank, null);
+                    }
+                });
+            }
+        });
+
+        entity.accept(new TraitVisitor() {
+            @Override
+            public void visit(Collidable collidable) {
+                currentStage.collidables.remove(collidable);
+            }
+
+            @Override
+            public void visit(Actor actor) {
+                currentStage.actors.remove(actor);
+            }
+        });
+
+        currentStage.entities.remove(entity);
     }
 
+    /**
+     * Advance the game simulation by {@code deltaTime}. This method:
+     *
+     * @param deltaTime time elapsed since the last update (seconds)
+     */
     public void advance(double deltaTime) {
         if (isGameWon() || isGameLost())
             return;
 
-        // FIXME outofbounds, update stageindex elsewhere
         if (currentStage.isCleared())
             nextStage();
 
-        EnemyTank newEnemy = currentStage.spawning(deltaTime);
-        if (newEnemy != null)
-            registerEntity(newEnemy);
+        attemptToSpawnEnemy(deltaTime);
 
         this.deferOperations = true;
-        for (Actor actor : currentStage.getActors())
+        for (Actor actor : currentStage.actors)
             actor.getAct().play(this, deltaTime);
         this.deferOperations = false;
         this.performDeferred();
 
         this.deferOperations = true;
-        for (Collidable c1 : currentStage.getCollidables())
-            for (Collidable c2 : currentStage.getCollidables()) {
+        for (Collidable c1 : currentStage.collidables)
+            for (Collidable c2 : currentStage.collidables) {
                 if (c1 == c2)
                     continue;
-                if (c1.getCollisionBox().isColliding(c2.getCollisionBox()))
-                    // NOTE it would be more efficient to centralize collision filtering
-                    // here instead of the CollisionHandlers
-                    collisionHandlers.forEach(handler -> handler.handleCollision(c1, c2));
+                if (c1.getCollisionBox().isColliding(c2.getCollisionBox())) {
+                    c1.collideWith(this, c2);
+                    c2.collideWith(this, c1);
+                }
             }
         this.deferOperations = false;
         this.performDeferred();
@@ -250,13 +303,24 @@ public class GameWorld {
                 actions.clear();
     }
 
+    /**
+     * Registers a callback that will be invoked when a {@link GameEvent} occurs.
+     */
     public void addGameEventListener(Consumer<GameEvent> listener) {
         eventListeners.add(listener);
     }
 
-    public void submitPlayerAction(PlayerTank player, PlayerAction action) throws  ConstraintViolationException {
+    /**
+     * Informs the world that the specified player performed a {@link PlayerAction}
+     *
+     * @param player the player that performed the action
+     * @param action the action that was performed
+     * @throws ConstraintViolationException when the action would violate a game constraint
+     * @throws IllegalArgumentException     when the player received is not registered to the world
+     */
+    public void submitPlayerAction(PlayerTank player, PlayerAction action) throws ConstraintViolationException, IllegalArgumentException {
         if (!queuedActions.containsKey(player))
-            throw new RuntimeException("Unregistered PlayerTank");
+            throw new IllegalArgumentException("Unregistered PlayerTank");
 
         var actions = queuedActions.get(player);
         if (actions != null)
@@ -264,9 +328,9 @@ public class GameWorld {
         else throw new ConstraintViolationException(DEAD_PLAYER_PERFORMED_ACTION);
     }
 
-    SequencedSet<PlayerAction> getPlayerActions(PlayerTank playerTank) {
+    SequencedSet<PlayerAction> getPlayerActions(PlayerTank playerTank) throws IllegalArgumentException {
         if (!queuedActions.containsKey(playerTank))
-            throw new RuntimeException("Unregistered PlayerTank");
+            throw new IllegalArgumentException("Unregistered PlayerTank");
 
         var actions = queuedActions.get(playerTank);
         if (actions == null)
@@ -275,22 +339,36 @@ public class GameWorld {
         return Collections.unmodifiableSequencedSet(actions);
     }
 
-    public int getPlayerId(PlayerTank playerTank) {
-        int index = currentStage.getPlayers().indexOf(playerTank);
+    /**
+     * @return the integer id of the specified player
+     * @throws IllegalArgumentException if the player received is not registered to the world
+     */
+    public int getPlayerId(PlayerTank playerTank) throws IllegalArgumentException {
+        int index = currentStage.players.indexOf(playerTank);
         if (index == -1)
-            throw new RuntimeException("Unregistered PlayerTank");
+            throw new IllegalArgumentException("Unregistered PlayerTank");
         return index;
     }
 
-    public PlayerTank getPlayerById(int id) {
+    /**
+     * @return the player the id refers to
+     * @throws IllegalArgumentException if the id received does not correspond to any players
+     */
+    public PlayerTank getPlayerById(int id) throws IllegalArgumentException {
         try {
-            return currentStage.getPlayers().get(id);
+            return currentStage.players.get(id);
         } catch (IndexOutOfBoundsException e) {
-            return null;
+            throw new IllegalArgumentException("Unregistered player id.");
         }
     }
 
-    Position clampBoxToBounds(CollisionBox box) {
+    /**
+     * Constrain a collision box to the stage bounds and return the clamped position.
+     *
+     * @param box the collision box to clamp
+     * @return a {@link Vector2} representing the clamped box position
+     */
+    Vector2 clampBoxToBounds(CollisionBox box) {
         return currentStage.clampBoxToBounds(box);
     }
 
@@ -302,9 +380,11 @@ public class GameWorld {
         return currentStage.HEIGHT;
     }
 
-
+    /**
+     * @return an unmodifiable view of the entities of the world
+     */
     public List<Entity> getEntities() {
-        return currentStage.getEntities();
+        return Collections.unmodifiableList(currentStage.entities);
     }
 
     public boolean isGameWon() {
@@ -333,18 +413,44 @@ public class GameWorld {
             toBePerformed.poll().run();
     }
 
+    /**
+     * Attempts to spawn a new {@link EnemyTank} according internal
+     * spawn timers and remaining spawn budget. If an enemy is spawned, it is
+     * automatically registered to the world.
+     *
+     * @param deltaTime time elapsed since the last update (seconds)
+     */
+    private void attemptToSpawnEnemy(double deltaTime) {
+        if (currentStage.spawnTimeLeft <= 0)
+            return;
+
+        currentStage.spawnTimeLeft -= deltaTime;
+        currentStage.spawnCountdown -= deltaTime;
+
+        if (currentStage.spawnCountdown > 0 || currentStage.spawnsRemaining <= 0)
+            return;
+
+        currentStage.spawnCountdown = currentStage.spawnCooldown;
+        var pos = currentStage.findValidPosition(Vector2.ZERO, new Vector2(currentStage.WIDTH, 20 * 3));
+        if (pos == null)
+            return;
+        var enemy = EnemyTank.createRandomEnemyTank(pos);
+        registerEntityWhenPossible(enemy);
+        currentStage.spawnsRemaining--;
+    }
+
+
     private void spawnPowerup() {
-        if (currentStage.powerupPresent())
+        if (currentStage.isPowerupPresent())
             return;
 
         boolean shouldSpawnPowerup = RNG.nextDouble() < 0.8;
         if (!shouldSpawnPowerup)
             return;
 
-        // elegir powerup aleatorio entre los 3 obligatorios
         int choose = RNG.nextInt(3);
         Powerup p;
-        Position spawnPos = currentStage.findValidPosition();
+        Vector2 spawnPos = currentStage.findValidPosition();
         switch (choose) {
             case 0 -> p = new PowerupGrenade(spawnPos);
             case 1 -> p = new PowerupHelmet(spawnPos);
@@ -353,7 +459,10 @@ public class GameWorld {
         registerEntityWhenPossible(p).ignoreFailure();
     }
 
+    /**
+     * @return an unmodifiable view of the enemies alive in the world
+     */
     List<EnemyTank> getEnemies() {
-        return currentStage.getEnemies();
+        return Collections.unmodifiableList(currentStage.enemies);
     }
 }

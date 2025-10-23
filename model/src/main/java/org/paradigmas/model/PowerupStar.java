@@ -1,10 +1,16 @@
 package org.paradigmas.model;
 
+import org.jetbrains.annotations.NotNullByDefault;
+
+/**
+ * When consumed, it applies {@link PlayerEffect#OVERKILL} to the player.
+ */
+@NotNullByDefault
 public class PowerupStar extends Powerup {
 
     private final Consumption consumption;
 
-    PowerupStar(Position position) {
+    PowerupStar(Vector2 position) {
         super(position);
         this.consumption = new Consumption() {
             @Override
@@ -17,7 +23,17 @@ public class PowerupStar extends Powerup {
     }
 
     @Override
+    public void collideWith(GameWorld world, Collidable collidable) {
+        collidable.collideWith(world, this);
+    }
+
+    @Override
     public Consumption getConsumption() {
         return consumption;
+    }
+
+    @Override
+    public void accept(EntityVisitor visitor) {
+        visitor.visit(this);
     }
 }

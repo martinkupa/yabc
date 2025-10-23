@@ -1,7 +1,15 @@
 package org.paradigmas.model;
 
+import org.jetbrains.annotations.NotNullByDefault;
+
+/**
+ * That which may be killed.
+ *
+ * @see Component#takeDamage(int)
+ */
+@NotNullByDefault
 public interface Killable extends Ephemeral {
-    Killable.Component getKillable();
+    Component getKillable();
 
     @Override
     default Ephemeral.Component getEphemeral() {
